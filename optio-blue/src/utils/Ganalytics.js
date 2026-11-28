@@ -2,7 +2,7 @@
 import ReactGA from 'react-ga4';
 
 export const initGA = () => {
-    const googleTagId = process.env.REACT_APP_GOOGLE_TAG_ID;
+    const googleTagId = import.meta.env.VITE_GOOGLE_TAG_ID;
     if (!googleTagId) {
         console.error('Google Tag ID is not defined in the environment variables');
         return;
