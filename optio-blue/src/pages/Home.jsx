@@ -7,9 +7,7 @@ import { Box, Container, Paper, Typography } from '@mui/material';
 import { Grid2 } from '@mui/material';
 
 // Components
-import AboutSection from '../components/AboutSection';
 import ContactForm from '../components/ContactForm';
-import CtaBanner from '../components/CtaBanner';
 import FreeGmap from '../components/GoogleMaps/FreeGmap';
 import Hero from '../components/Hero';
 import ServicesGrid from '../components/ServicesGrid';
@@ -61,12 +59,6 @@ const Home = () => {
                     </Typography>
                     <ServicesGrid detailed />
                 </Box>
-                <CtaBanner />
-            </section>
-
-            {/* About */}
-            <section id="about">
-                <AboutSection />
             </section>
 
             {/* Visit + Contact */}
