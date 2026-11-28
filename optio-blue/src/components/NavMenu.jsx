@@ -4,20 +4,36 @@ import { Link as RouterLink } from 'react-router-dom';
 // MUI Components
 import { Button, Box } from '@mui/material';
 
+// Utils
+import { logEvent } from '../utils/Ganalytics';
+
+const sections = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'services', label: 'Services' },
+    { id: 'visit', label: 'Contact' },
+];
+
 const NavMenu = ({ onClick }) => {
+    const handleClick = (section) => {
+        logEvent('Navigation', 'Go to section', section.id);
+        if (onClick) onClick();
+    };
+
     return (
         <>
             <Box>
-                <Button color="inherit" component={RouterLink} to="/" onClick={onClick} >Home</Button>
-                <Button color="inherit" component={RouterLink} to="/about" onClick={onClick}>About</Button>
-                <Button color="inherit" component={RouterLink} to="/services" onClick={onClick}>Services</Button>
-                <Button color="inherit" component={RouterLink} to="/contact" onClick={onClick}>Contact</Button>
-                {import.meta.env.DEV && (
-                    <>
-                        {/* <Button color="inherit" component={RouterLink} to="/reviews" onClick={onClick}>Reviews</Button>
-                        <Button color="inherit" component={RouterLink} to="/sandbox" onClick={onClick}>Sandbox</Button> */}
-                    </>
-                )}
+                {sections.map((section) => (
+                    <Button
+                        key={section.id}
+                        color="inherit"
+                        component={RouterLink}
+                        to={`/#${section.id}`}
+                        onClick={() => handleClick(section)}
+                    >
+                        {section.label}
+                    </Button>
+                ))}
             </Box>
         </>
     );

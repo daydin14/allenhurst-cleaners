@@ -28,7 +28,7 @@ const Header = () => {
                 </IconButton>
 
                 <Typography variant="h6" style={{ flexGrow: 1 }}>
-                    <Link to="/" style={{ textDecoration: 'none', color: 'white' }}>
+                    <Link to="/#home" style={{ textDecoration: 'none', color: 'white' }}>
                         Allenhurst Cleaners
                     </Link>
                 </Typography>

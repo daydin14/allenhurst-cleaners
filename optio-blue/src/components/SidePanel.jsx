@@ -16,13 +16,20 @@ import ThemeSwitcher from './ThemeSwitcher';
 // Utils
 import { logEvent } from '../utils/Ganalytics';
 
+const sections = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'services', label: 'Services' },
+    { id: 'visit', label: 'Contact' },
+];
+
 const SidePanel = () => {
     const { isSidePanelOpen, closeSidePanel } = useSidePanel();
     const isMobile = useIsMobile();
 
-    const handleLinkClick = (label) => {
+    const handleLinkClick = (section) => {
         closeSidePanel();
-        logEvent('SidePanel', 'Navigation Click', label);
+        logEvent('Navigation', 'Go to section', section.id);
     };
 
     const handleCloseButtonClick = () => {
@@ -40,89 +47,34 @@ const SidePanel = () => {
                     </IconButton>
                 </div>
                 <List>
-                    {/* Home */}
-                    <ListItem
-                        button
-                        component={Link}
-                        to="/"
-                        onClick={() => handleLinkClick('Home')}
-                        sx={{
-                            color: 'text.primary',
-                            textAlign: 'center',
-                            '&:hover': {
-                                backgroundColor: (theme) =>
-                                    theme.palette.mode === 'light'
-                                        ? theme.palette.grey[300]
-                                        : theme.palette.grey[700],
-                            },
-                        }}
-                    >
-                        <ListItemText primary="Home" />
-                    </ListItem>
-                    {/* About */}
-                    <ListItem
-                        button
-                        component={Link}
-                        to="/about"
-                        onClick={() => handleLinkClick('About')}
-                        sx={{
-                            color: 'text.primary',
-                            textAlign: 'center',
-                            '&:hover': {
-                                backgroundColor: (theme) =>
-                                    theme.palette.mode === 'light'
-                                        ? theme.palette.grey[300]
-                                        : theme.palette.grey[700],
-                            },
-                        }}
-                    >
-                        <ListItemText primary="About" />
-                    </ListItem>
-                    {/* Services */}
-                    <ListItem
-                        button
-                        component={Link}
-                        to="/services"
-                        onClick={() => handleLinkClick('Services')}
-                        sx={{
-                            color: 'text.primary',
-                            textAlign: 'center',
-                            '&:hover': {
-                                backgroundColor: (theme) =>
-                                    theme.palette.mode === 'light'
-                                        ? theme.palette.grey[300]
-                                        : theme.palette.grey[700],
-                            },
-                        }}
-                    >
-                        <ListItemText primary="Services" />
-                    </ListItem>
-                    {/* Contact */}
-                    <ListItem
-                        button
-                        component={Link}
-                        to="/contact"
-                        onClick={() => handleLinkClick('Contact')}
-                        sx={{
-                            color: 'text.primary',
-                            textAlign: 'center',
-                            '&:hover': {
-                                backgroundColor: (theme) =>
-                                    theme.palette.mode === 'light'
-                                        ? theme.palette.grey[300]
-                                        : theme.palette.grey[700],
-                            },
-                        }}
-                    >
-                        <ListItemText primary="Contact" />
-                    </ListItem>
+                    {sections.map((section) => (
+                        <ListItem
+                            key={section.id}
+                            button
+                            component={Link}
+                            to={`/#${section.id}`}
+                            onClick={() => handleLinkClick(section)}
+                            sx={{
+                                color: 'text.primary',
+                                textAlign: 'center',
+                                '&:hover': {
+                                    backgroundColor: (theme) =>
+                                        theme.palette.mode === 'light'
+                                            ? theme.palette.grey[300]
+                                            : theme.palette.grey[700],
+                                },
+                            }}
+                        >
+                            <ListItemText primary={section.label} />
+                        </ListItem>
+                    ))}
                     {/* {import.meta.env.DEV && (
                         <>
                             <ListItem
                                 button
                                 component={Link}
                                 to="/reviews"
-                                onClick={() => handleLinkClick('Reviews')}
+                                onClick={() => handleLinkClick({ id: 'reviews', label: 'Reviews' })}
                                 sx={{
                                     color: 'text.primary',
                                     textAlign: 'center',
@@ -140,7 +92,7 @@ const SidePanel = () => {
                                 button
                                 component={Link}
                                 to="/sandbox"
-                                onClick={() => handleLinkClick('Sandbox')}
+                                onClick={() => handleLinkClick({ id: 'sandbox', label: 'Sandbox' })}
                                 sx={{
                                     color: 'text.primary',
                                     textAlign: 'center',

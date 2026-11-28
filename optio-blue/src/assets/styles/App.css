@@ -1,3 +1,13 @@
+/* Smooth scrolling between the single page's sections, and room above
+   each section so its heading is never hidden under the header. */
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 16px;
+}
+
 /* Component Styles */
 @import "./components/SidePanel.css";
 @import "./components/Tile.css";
