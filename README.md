@@ -21,7 +21,7 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/3dfcf8e7-8c0b-456c-aca6-1ecfb599de2b/deploy-status)](https://app.netlify.com/sites/allenhurstcleaners/deploys)
 
 - Duel Deployment Links:
-  - GH-Pages: https://daydin14.github.io/allenhurstcleaners_v2/
+  - GH-Pages: https://daydin14.github.io/allenhurst-cleaners/
   - Netlify: https://allenhurstcleaners.netlify.app/
 
 ```
@@ -46,7 +46,7 @@ To get started with the project, follow these steps:
 1. **Fork the repository**: Click the "Fork" button at the top right of this repository to create a copy of the repository in your GitHub account.
 2. **Clone the repository**: Clone the forked repository to your local machine using the following command:
    ```bash
-   git clone https://github.com/<your-username>/allenhurstcleaners_v2.git
+   git clone https://github.com/<your-username>/allenhurst-cleaners.git
    ```
 3. **Navigate to the project directory**: Change into the project directory:
    ```bash
@@ -63,7 +63,7 @@ To get started with the project, follow these steps:
    ```
 6. **Start the development server**: Start the development server to run the application locally:
    ```bash
-   npm start
+   npm run dev
    ```
 
 ## Features
@@ -140,12 +140,17 @@ For more information on the Google Analytics NPM Package/Library, visit [NPM Doc
 
 Note there is configuration setup that needs to be done on Google Maps Platform Console to use the Google Maps API
 
+See `optio-blue/.env.example`. Copy it to `optio-blue/.env` and fill in real values (never commit a filled-in `.env`).
+
 ```
-   REACT_APP_GOOGLE_TAG_ID
-   REACT_APP_GOOGLE_MAPS_API_KEY
-   REACT_APP_GOOGLE_MAPS_MAP_ID
-   REACT_APP_GOOGLE_MAPS_PLACE_ID
+   VITE_GOOGLE_TAG_ID
+   VITE_GOOGLE_MAPS_API_KEY
+   VITE_EMAILJS_SERVICE_ID
+   VITE_EMAILJS_TEMPLATE_ID
+   VITE_EMAILJS_PUBLIC_KEY
 ```
+
+The EmailJS template's "To Email" must be `allenhurstcleaners@gmail.com`. The Google Maps Place/Map IDs (`VITE_GOOGLE_MAPS_PLACE_ID`, `VITE_GOOGLE_MAPS_MAP_ID`) are only used by the dev-only, paid Google Maps Reviews page.
 
 ## Deployment on GitHub Pages
 
@@ -159,18 +164,14 @@ Follow these steps to deploy your application:
 2. **Update package.json**: Add the following scripts to your package.json file:
    ```json
    "scripts": {
-       "predeploy": "npm run build",
-       "deploy": "gh-pages -d build",
-       "start": "react-scripts start",
-       "build": "react-scripts build",
-       "test": "react-scripts test",
-       "eject": "react-scripts eject"
+       "predeploy": "npm run build -- --base=/allenhurst-cleaners/",
+       "deploy": "gh-pages -d dist",
+       "dev": "vite",
+       "build": "vite build",
+       "preview": "vite preview"
    }
    ```
-3. **Add homepage field**: Add the homepage field to your package.json file with the URL of your GitHub Pages site:
-   ```json
-   "homepage": "https://<your-username>.github.io/allenhurstcleaners_v2"
-   ```
+3. **Base path**: Vite takes the base path from the build command instead of a `homepage` field. The `predeploy` script already builds with `--base=/allenhurst-cleaners/`, which matches the GitHub Pages dev URL above. Netlify production builds with the default base `/`.
 4. **Deploy the application**: Run the deploy script to build and deploy the application to GitHub Pages:
    ```bash
    npm run deploy
