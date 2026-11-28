@@ -16,11 +16,13 @@ import ThemeSwitcher from './ThemeSwitcher';
 // Utils
 import { logEvent } from '../utils/Ganalytics';
 
+// In page order: Home, Services, About, Contact. Home/Services/Contact
+// are anchor links to sections on the home page; About is its own page.
 const sections = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'services', label: 'Services' },
-    { id: 'visit', label: 'Contact' },
+    { id: 'home', label: 'Home', to: '/#home' },
+    { id: 'services', label: 'Services', to: '/#services' },
+    { id: 'about', label: 'About', to: '/about' },
+    { id: 'visit', label: 'Contact', to: '/#visit' },
 ];
 
 const SidePanel = () => {
@@ -29,7 +31,11 @@ const SidePanel = () => {
 
     const handleLinkClick = (section) => {
         closeSidePanel();
-        logEvent('Navigation', 'Go to section', section.id);
+        // Anchor links log a section navigation; the About page visit is
+        // logged by the page-view call on route change (see App.jsx).
+        if (section.id !== 'about') {
+            logEvent('Navigation', 'Go to section', section.id);
+        }
     };
 
     const handleCloseButtonClick = () => {
@@ -52,7 +58,7 @@ const SidePanel = () => {
                             key={section.id}
                             button
                             component={Link}
-                            to={`/#${section.id}`}
+                            to={section.to}
                             onClick={() => handleLinkClick(section)}
                             sx={{
                                 color: 'text.primary',
@@ -68,46 +74,6 @@ const SidePanel = () => {
                             <ListItemText primary={section.label} />
                         </ListItem>
                     ))}
-                    {/* {import.meta.env.DEV && (
-                        <>
-                            <ListItem
-                                button
-                                component={Link}
-                                to="/reviews"
-                                onClick={() => handleLinkClick({ id: 'reviews', label: 'Reviews' })}
-                                sx={{
-                                    color: 'text.primary',
-                                    textAlign: 'center',
-                                    '&:hover': {
-                                        backgroundColor: (theme) =>
-                                            theme.palette.mode === 'light'
-                                                ? theme.palette.grey[300]
-                                                : theme.palette.grey[700],
-                                    },
-                                }}
-                            >
-                                <ListItemText primary="Reviews" />
-                            </ListItem>
-                            <ListItem
-                                button
-                                component={Link}
-                                to="/sandbox"
-                                onClick={() => handleLinkClick({ id: 'sandbox', label: 'Sandbox' })}
-                                sx={{
-                                    color: 'text.primary',
-                                    textAlign: 'center',
-                                    '&:hover': {
-                                        backgroundColor: (theme) =>
-                                            theme.palette.mode === 'light'
-                                                ? theme.palette.grey[300]
-                                                : theme.palette.grey[700],
-                                    },
-                                }}
-                            >
-                                <ListItemText primary="Sandbox" />
-                            </ListItem>
-                        </>
-                    )} */}
                 </List>
             </div>
         </Drawer>

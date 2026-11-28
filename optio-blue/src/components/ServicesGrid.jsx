@@ -1,6 +1,5 @@
 // Dependencies
 import { useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
 
 // MUI Components
 import { Avatar, Box, Button, Card, CardActions, CardContent, Collapse, Typography } from '@mui/material';
@@ -76,12 +75,10 @@ function ServiceCard({ service, detailed }) {
           </Collapse>
         )}
       </CardContent>
-      <CardActions>
-        {detailed ? (
-          <Button size="small" component={RouterLink} to="/contact">
-            Ask about {service.title}
-          </Button>
-        ) : (
+      {/* Detailed mode has no actions row (the "Ask about" button was removed);
+          non-detailed mode keeps the Read more toggle. */}
+      {detailed ? null : (
+        <CardActions>
           <Button
             size="small"
             onClick={() => {
@@ -92,8 +89,8 @@ function ServiceCard({ service, detailed }) {
           >
             {expanded ? 'Show less' : 'Read more'}
           </Button>
-        )}
-      </CardActions>
+        </CardActions>
+      )}
     </Card>
   );
 }

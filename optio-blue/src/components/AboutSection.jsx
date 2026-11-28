@@ -7,8 +7,9 @@ import { Paper, Typography, Grid2, Box } from '@mui/material';
 // Constants
 import AboutTileDetails from '../constants/AboutTileDetails';
 
-// The About page, as a section of the single-page site. Copy is verbatim
-// from the former About page — nothing rewritten, nothing added.
+// The About content, shared by the About page (see pages/About.jsx).
+// Copy is verbatim from the former About page — nothing rewritten,
+// nothing added.
 const AboutSection = () => (
     <>
         {/* Header */}

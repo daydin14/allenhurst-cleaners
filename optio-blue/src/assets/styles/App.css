@@ -1,16 +1,16 @@
+@import "./components/SidePanel.css";
+@import "./components/Tile.css";
+
 /* Smooth scrolling between the single page's sections, and room above
-   each section so its heading is never hidden under the header. */
+   each section so its heading is never hidden under the sticky header
+   (Toolbar is 56px on mobile / 64px on desktop, plus a little gap). */
 html {
   scroll-behavior: smooth;
 }
 
 section[id] {
-  scroll-margin-top: 16px;
+  scroll-margin-top: 72px;
 }
-
-/* Component Styles */
-@import "./components/SidePanel.css";
-@import "./components/Tile.css";
 
 /* Page Styles */
 /* @import "./pages/Home.css"; */
