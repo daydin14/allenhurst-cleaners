@@ -78,14 +78,11 @@ const Home = () => {
                     </Grid2>
                 </Grid2>
 
-                <Grid2 container spacing={3} sx={{ mt: 3, mb: 2 }}>
+                {/* <Grid2 container spacing={3} sx={{ mt: 3, mb: 2 }}>
                     <Grid2 size={{ xs: 12 }}>
-                        {/* ContactForm renders its own Paper card (form and
-                            success states); no wrapper here, or the form
-                            would sit in a card inside a card. */}
                         <ContactForm />
                     </Grid2>
-                </Grid2>
+                </Grid2> */}
             </section>
         </Container>
     );
