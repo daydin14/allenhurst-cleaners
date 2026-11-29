@@ -60,8 +60,9 @@ const Home = () => {
                 </Box>
             </section>
 
-            {/* Visit + Contact */}
-            <section id="visit">
+            {/* Visit + Contact — mb keeps a clear gap above the footer
+                even with the contact form hidden. */}
+            <Box component="section" id="visit" sx={{ mb: 6 }}>
                 <Typography variant="h4" sx={{ padding: 2, marginTop: 2, marginBottom: 2, textAlign: 'center' }}>
                     Contact Us!
                 </Typography>
@@ -78,12 +79,15 @@ const Home = () => {
                     </Grid2>
                 </Grid2>
 
-                {/* <Grid2 container spacing={3} sx={{ mt: 3, mb: 2 }}>
+                <Grid2 container spacing={3} sx={{ mt: 3, mb: 2 }}>
                     <Grid2 size={{ xs: 12 }}>
+                        {/* ContactForm renders its own Paper card (form and
+                            success states); no wrapper here, or the form
+                            would sit in a card inside a card. */}
                         <ContactForm />
                     </Grid2>
-                </Grid2> */}
-            </section>
+                </Grid2>
+            </Box>
         </Container>
     );
 };

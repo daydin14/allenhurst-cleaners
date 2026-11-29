@@ -13,4 +13,9 @@ export default defineConfig({
   server: {
     port: 3000,
   },
+  // Preview on the same port as dev, so the Maps API key's
+  // http://localhost:3000/* referrer covers `npm run preview` too.
+  preview: {
+    port: 3000,
+  },
 });
