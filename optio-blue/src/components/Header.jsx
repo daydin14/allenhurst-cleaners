@@ -129,7 +129,9 @@ const Header = () => {
                 </Typography>
 
                 {!isMobile && <NavMenu activeSection={activeSection} />}
-                <ThemeSwitcher />
+                <Box sx={{ ml: 2 }}>
+                    <ThemeSwitcher />
+                </Box>
             </Toolbar>
             {/* Scroll progress bar, pinned to the bottom edge of the header */}
             <Box

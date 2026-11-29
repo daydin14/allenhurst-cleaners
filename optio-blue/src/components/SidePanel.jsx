@@ -1,11 +1,7 @@
 import { Link } from 'react-router-dom';
 
 // MUI Components
-import { Drawer, IconButton, List, ListItem, ListItemText } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
-
-// Hooks
-import useIsMobile from '../hooks/useIsMobile';
+import { Drawer, List, ListItem, ListItemText } from '@mui/material';
 
 // Contexts
 import { useSidePanel } from '../contexts/SidePanelContext';
@@ -25,7 +21,6 @@ const pages = [
 
 const SidePanel = () => {
     const { isSidePanelOpen, closeSidePanel } = useSidePanel();
-    const isMobile = useIsMobile();
 
     const handleLinkClick = (page) => {
         closeSidePanel();
@@ -36,19 +31,28 @@ const SidePanel = () => {
         }
     };
 
-    const handleCloseButtonClick = () => {
-        closeSidePanel();
-        logEvent('SidePanel', 'Close Button Click', 'Close Side Panel');
-    };
-
     return (
-        <Drawer anchor="left" open={isSidePanelOpen} onClose={handleCloseButtonClick}>
+        <Drawer
+            anchor="left"
+            open={isSidePanelOpen}
+            // Backdrop-click and Escape still close the panel; there is no
+            // close button anymore — the navbar hamburger is the only
+            // side-panel control.
+            onClose={closeSidePanel}
+            sx={{ zIndex: (theme) => theme.zIndex.appBar - 1 }}
+            slotProps={{
+                paper: {
+                    sx: {
+                        // Dock the drawer beneath the header instead of
+                        // sliding underneath it, so the navbar (hamburger
+                        // included) stays visible and clickable above it.
+                        top: { xs: 56, md: 64 },
+                        height: { xs: 'calc(100% - 56px)', md: 'calc(100% - 64px)' },
+                    },
+                },
+            }}
+        >
             <div className="side-panel">
-                <div className={isMobile ? "side-panel-header-mobile" : "side-panel-header"}>
-                    <IconButton onClick={handleCloseButtonClick} className="close-button">
-                        <CloseIcon />
-                    </IconButton>
-                </div>
                 <List>
                     {pages.map((page) => (
                         <ListItem
