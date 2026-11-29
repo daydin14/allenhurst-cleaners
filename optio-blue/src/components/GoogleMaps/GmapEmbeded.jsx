@@ -19,7 +19,12 @@ const GmapEmbeded = ({ mode, mapType, travelMode, origin, destination, height })
             src = `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${defaultDestination}&maptype=${mapType}`;
             break;
         case 'directions':
-            src = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${origin || defaultOrigin}&destination=${destination || defaultDestination}&maptype=${mapType}&travelmode=${travelMode || 'driving'}`;
+            // Note: the Embed API's directions mode takes the travel
+            // method as `mode=` (driving/walking/transit) — `travelmode=`
+            // belongs to the server-side Directions/Routes API and Google
+            // rejects the embed request with "Unexpected parameter
+            // 'travelmode'" if it is used here.
+            src = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${origin || defaultOrigin}&destination=${destination || defaultDestination}&maptype=${mapType}&mode=${travelMode || 'driving'}`;
             break;
         case 'view':
             src = `https://www.google.com/maps/embed/v1/view?key=${apiKey}&center=${coordinates}&zoom=18&maptype=satellite`;
@@ -28,7 +33,7 @@ const GmapEmbeded = ({ mode, mapType, travelMode, origin, destination, height })
             src = `https://www.google.com/maps/embed/v1/streetview?key=${apiKey}&location=${coordinates}&heading=${cardinalDirection}&pitch=0&fov=90`;
             break;
         default:
-            src = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${origin || defaultOrigin}&destination=${destination || defaultDestination}&maptype=${mapType}&travelmode=${travelMode || 'driving'}`;
+            src = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${origin || defaultOrigin}&destination=${destination || defaultDestination}&maptype=${mapType}&mode=${travelMode || 'driving'}`;
             break;
     }
 
