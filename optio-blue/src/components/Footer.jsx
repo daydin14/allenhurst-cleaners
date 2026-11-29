@@ -38,7 +38,7 @@ const Footer = () => {
         >
             <Tooltip title={title}>
                 <Typography variant="body2" color="textSecondary">
-                    {companyName} &copy; {year} {rights}
+                    {companyName} — Est. 1981 &copy; {year} {rights}
                 </Typography>
             </Tooltip>
         </Box>

@@ -49,7 +49,7 @@ const Hero = () => (
         />
         <Box sx={{ position: 'relative', zIndex: 1 }}>
         <Typography variant="overline" color="primary" sx={{ fontWeight: 700, letterSpacing: 2 }}>
-          Your local dry cleaners
+          Serving Allenhurst since 1981
         </Typography>
         <Typography variant="h3" component="h1" sx={{ fontWeight: 700, mt: 1, fontSize: { xs: '2rem', sm: '2.5rem', md: '3rem' } }}>
           Allenhurst Cleaners

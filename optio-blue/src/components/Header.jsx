@@ -5,8 +5,6 @@ import { Link, useLocation } from 'react-router-dom';
 // MUI Components
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { alpha, useTheme } from '@mui/material/styles';
@@ -27,7 +25,7 @@ const ABOUT_SECTION_IDS = ['who', 'what', 'where'];
 
 const Header = () => {
     const isMobile = useIsMobile();
-    const { toggleSidePanel } = useSidePanel();
+    const { isSidePanelOpen, toggleSidePanel } = useSidePanel();
     const theme = useTheme();
     const location = useLocation();
     const [progress, setProgress] = useState(0);
@@ -95,9 +93,20 @@ const Header = () => {
             }}
         >
             <Toolbar>
-                <IconButton edge="start" color="inherit" aria-label="menu" onClick={toggleSidePanel}>
-                    <MenuIcon />
-                </IconButton>
+                {/* Spin hamburger (vendored CSS in App.css): spins into an
+                    X while the side panel is open, back to a hamburger when
+                    it closes. toggleSidePanel logs the open/close GA event. */}
+                <button
+                    type="button"
+                    className={`hamburger hamburger--spin${isSidePanelOpen ? ' is-active' : ''}`}
+                    aria-label={isSidePanelOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={isSidePanelOpen}
+                    onClick={toggleSidePanel}
+                >
+                    <span className="hamburger-box">
+                        <span className="hamburger-inner" />
+                    </span>
+                </button>
 
                 <Typography variant="h6" style={{ flexGrow: 1, fontWeight: 700 }}>
                     <Link

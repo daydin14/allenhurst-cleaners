@@ -94,7 +94,7 @@ const AboutSection = () => (
             <SectionHeader icon={<StorefrontIcon />} title="Who We Are:" />
             <Card elevation={2} sx={{ borderRadius: 3, p: { xs: 2, sm: 3 } }}>
                 <Typography variant="body1" sx={{ mb: 2 }}>
-                    Located in the heart of Allenhurst, NJ, Allenhurst Dry Cleaners has been a cornerstone of the community for over 40 years. What began as a simple storefront for basic dry cleaning has evolved into a comprehensive multi-service production plant.
+                    Located in the heart of Allenhurst, NJ, Allenhurst Dry Cleaners has been a cornerstone of the community since 1981 — 45 years and counting. What began as a simple storefront for basic dry cleaning has evolved into a comprehensive multi-service production plant.
                 </Typography>
                 <Typography variant="body1">
                     Our commitment to excellence is reflected in our use of all organic solvents, ensuring a deep and thorough cleaning that revitalizes both old and new fabrics, textiles, and clothing. We pride ourselves on our rich history and our dedication to providing top-notch services to our valued customers.
