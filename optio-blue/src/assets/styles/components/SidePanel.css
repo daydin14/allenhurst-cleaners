@@ -1,5 +1,15 @@
 .side-panel {
   width: 250px;
-  padding-top: 20px;
+  /* Belt and braces: enough top padding to clear the header (56px on
+     mobile, 64px from the sm breakpoint) on its own, so the first link
+     stays visible even if the paper top offset ever fails. With the
+     offset working this reads as breathing room at the top of the drawer. */
+  padding-top: 64px;
   position: relative;
+}
+
+@media (min-width: 600px) {
+  .side-panel {
+    padding-top: 72px;
+  }
 }

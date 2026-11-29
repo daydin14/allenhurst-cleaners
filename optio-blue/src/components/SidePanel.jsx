@@ -40,15 +40,17 @@ const SidePanel = () => {
             // side-panel control.
             onClose={closeSidePanel}
             sx={{ zIndex: (theme) => theme.zIndex.appBar - 1 }}
-            slotProps={{
-                paper: {
-                    sx: {
-                        // Dock the drawer beneath the header instead of
-                        // sliding underneath it, so the navbar (hamburger
-                        // included) stays visible and clickable above it.
-                        top: { xs: 56, md: 64 },
-                        height: { xs: 'calc(100% - 56px)', md: 'calc(100% - 64px)' },
-                    },
+            // NOTE: MUI 6.1.1's Drawer has no `slotProps` prop — the previous
+            // `slotProps.paper.sx` top offset was silently ignored, so the
+            // paper started at top: 0 and slid under the header, hiding the
+            // Home link. `PaperProps` is the API this version honors (see
+            // node_modules/@mui/material/Drawer/Drawer.js).
+            // The header (regular Toolbar) is 56px tall on xs and 64px from
+            // the `sm` breakpoint up — not `md` as the old code assumed.
+            PaperProps={{
+                sx: {
+                    top: { xs: 56, sm: 64 },
+                    height: { xs: 'calc(100% - 56px)', sm: 'calc(100% - 64px)' },
                 },
             }}
         >
