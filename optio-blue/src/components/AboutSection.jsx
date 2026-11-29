@@ -2,17 +2,22 @@
 import Tile from './Tile';
 
 // MUI Components
-import { Paper, Typography, Grid2, Box } from '@mui/material';
+import { Paper, Typography, Grid2, Box, Divider, Link, List, ListItem, ListItemText } from '@mui/material';
 
 // Constants
 import AboutTileDetails from '../constants/AboutTileDetails';
+import ContactDetails from '../constants/ContactDetails';
+import HoursOfOperation from '../constants/HoursOfOperation';
 
 // The About content, shared by the About page (see pages/About.jsx).
-// Copy is verbatim from the former About page — nothing rewritten,
-// nothing added.
+// The "Who We Are" / "What We Do" / "What Can We Provide" copy is
+// verbatim from the former About page — nothing rewritten, nothing
+// added. The "Where to Find Us" block is built only from the existing
+// ContactDetails and HoursOfOperation constants.
 const AboutSection = () => (
     <>
-        {/* Header */}
+        {/* Who We Are */}
+        <section id="who">
         <Typography variant="h4" sx={{ padding: 2, marginTop: 2, marginBottom: 2, textAlign: 'center' }}>
             Who We Are:
         </Typography>
@@ -28,8 +33,10 @@ const AboutSection = () => (
                 </Typography>
             </Box>
         </Paper>
+        </section>
 
         {/* What We Do: Section */}
+        <section id="what">
         <Typography variant="h4" sx={{ padding: 2, marginTop: 2, marginBottom: 2, textAlign: 'center' }}>
             What We Do:
         </Typography>
@@ -60,8 +67,10 @@ const AboutSection = () => (
                 </Typography>
             </Box>
         </Paper>
+        </section>
 
         {/* What Can We Provide: Section */}
+        <section id="provide">
         <Typography variant="h4" sx={{ padding: 2, marginTop: 2, marginBottom: 2, textAlign: 'center' }}>
             What Can We Provide:
         </Typography>
@@ -79,6 +88,46 @@ const AboutSection = () => (
                 ))}
             </Grid2>
         </Paper>
+        </section>
+
+        {/* Where to Find Us: Section */}
+        <section id="where">
+        <Typography variant="h4" sx={{ padding: 2, marginTop: 2, marginBottom: 2, textAlign: 'center' }}>
+            Where to Find Us:
+        </Typography>
+        <Paper elevation={3} sx={{ padding: 2, marginBottom: 2 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'center', marginBottom: 2 }}>
+                <Typography variant="body1" sx={{ marginBottom: 2 }}>
+                    {ContactDetails.address}
+                </Typography>
+            </Box>
+            <Box sx={{ display: 'flex', justifyContent: 'center', marginBottom: 2 }}>
+                <Typography variant="body1" sx={{ marginBottom: 2 }}>
+                    Phone:{' '}
+                    <Link href={`tel:${ContactDetails.phone}`}>{ContactDetails.phone}</Link>
+                    {' · '}
+                    <Link href={`mailto:${ContactDetails.email}`}>{ContactDetails.email}</Link>
+                </Typography>
+            </Box>
+            <Divider sx={{ my: 2 }} />
+            <Typography variant="h6" gutterBottom sx={{ textAlign: 'center' }}>
+                Hours of Operation
+            </Typography>
+            <List dense disablePadding>
+                {HoursOfOperation.map((day) => (
+                    <ListItem key={day.day} disableGutters sx={{ py: 0.25 }}>
+                        <ListItemText primary={day.day} />
+                        <Typography variant="body2" sx={{ textAlign: 'right' }}>{day.hours}</Typography>
+                    </ListItem>
+                ))}
+            </List>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1, textAlign: 'center' }}>
+                Alterations: Monday–Saturday, 10:00 AM – 3:00 PM
+                <br />
+                <i>Subject to seasonal changes</i>
+            </Typography>
+        </Paper>
+        </section>
     </>
 );
 

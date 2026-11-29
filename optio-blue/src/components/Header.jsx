@@ -20,8 +20,10 @@ import ThemeSwitcher from './ThemeSwitcher';
 import { useSidePanel } from '../contexts/SidePanelContext';
 
 // The home page's sections, in page order — used for the active-step
-// tracking. About is a separate page, not a section, so it is not here.
+// tracking. The About page has its own sections, observed the same way
+// while on /about.
 const SECTION_IDS = ['home', 'services', 'visit'];
+const ABOUT_SECTION_IDS = ['who', 'what', 'where'];
 
 const Header = () => {
     const isMobile = useIsMobile();
@@ -56,14 +58,11 @@ const Header = () => {
 
     // Active step: whichever section is crossing the middle of the viewport.
     // Re-observes on route change: the header does not remount when moving
-    // between the About page and the home page, so the home sections would
-    // otherwise never be observed after a visit to /about. On /about itself
-    // the About nav item is the active step.
+    // between the About page and the home page, so the sections would
+    // otherwise never be observed after a route change. On /about the
+    // About page's own sections (who/what/where) are observed instead.
     useEffect(() => {
-        if (location.pathname === '/about') {
-            setActiveSection('about');
-            return;
-        }
+        const ids = location.pathname === '/about' ? ABOUT_SECTION_IDS : SECTION_IDS;
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
@@ -72,7 +71,7 @@ const Header = () => {
             },
             { rootMargin: '-40% 0px -55% 0px' }
         );
-        SECTION_IDS.forEach((id) => {
+        ids.forEach((id) => {
             const node = document.getElementById(id);
             if (node) observer.observe(node);
         });
