@@ -79,6 +79,7 @@ const FreeGmap = () => {
                 travelMode={travelMode}
                 setTravelMode={setTravelMode}
                 mode={mode}
+                currentOrigin={origin}
             />
         </Box>
     );

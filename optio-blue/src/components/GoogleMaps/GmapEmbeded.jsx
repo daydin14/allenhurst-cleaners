@@ -6,7 +6,6 @@ import { Box, Link, Skeleton, Stack, Typography } from '@mui/material';
 
 const GmapEmbeded = ({ mode, mapType, travelMode, origin, destination, height }) => {
     const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
-    const defaultOrigin = 'current+location';
     const defaultDestination = 'Allenhurst+Cleaners';
     const cardinalDirection = '110';
     const coordinates = '40.23369598388672,-74.00714111328125';
@@ -19,21 +18,28 @@ const GmapEmbeded = ({ mode, mapType, travelMode, origin, destination, height })
             src = `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${defaultDestination}&maptype=${mapType}`;
             break;
         case 'directions':
-            // Note: the Embed API's directions mode takes the travel
-            // method as `mode=` (driving/walking/transit) — `travelmode=`
-            // belongs to the server-side Directions/Routes API and Google
-            // rejects the embed request with "Unexpected parameter
-            // 'travelmode'" if it is used here.
-            src = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${origin || defaultOrigin}&destination=${destination || defaultDestination}&maptype=${mapType}&mode=${travelMode || 'driving'}`;
+        default:
+            // The Embed API's directions mode takes the travel method
+            // as `mode=` (driving/walking/transit) — `travelmode=`
+            // belongs to the server-side Directions/Routes API and
+            // Google rejects the embed request with "Unexpected
+            // parameter 'travelmode'" if it is used here.
+            // Origin is required and must be a place name, address,
+            // plus code, lat/lng or place ID. 'current+location' is
+            // not a valid origin here (that shortcut only works in
+            // the maps/dir/?api=1 links), so without a real origin
+            // show the shop itself instead of a Google error.
+            if (!origin) {
+                src = `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${defaultDestination}&maptype=${mapType}`;
+                break;
+            }
+            src = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${origin}&destination=${destination || defaultDestination}&maptype=${mapType}&mode=${travelMode || 'driving'}`;
             break;
         case 'view':
             src = `https://www.google.com/maps/embed/v1/view?key=${apiKey}&center=${coordinates}&zoom=18&maptype=satellite`;
             break;
         case 'streetview':
             src = `https://www.google.com/maps/embed/v1/streetview?key=${apiKey}&location=${coordinates}&heading=${cardinalDirection}&pitch=0&fov=90`;
-            break;
-        default:
-            src = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${origin || defaultOrigin}&destination=${destination || defaultDestination}&maptype=${mapType}&mode=${travelMode || 'driving'}`;
             break;
     }
 

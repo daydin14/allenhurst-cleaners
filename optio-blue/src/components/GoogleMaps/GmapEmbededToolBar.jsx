@@ -43,7 +43,7 @@ const glassStyles = (theme) => ({
     boxShadow: theme.shadows[3],
 });
 
-const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDestination, travelMode, setTravelMode, mode }) => {
+const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDestination, travelMode, setTravelMode, mode, currentOrigin }) => {
     const [panelOpen, setPanelOpen] = useState(false);
     const [originInput, setOriginInput] = useState('');
     const [destinationInput, setDestinationInput] = useState('');
@@ -77,7 +77,12 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
         setDestinationInput(event.target.value);
     };
     const handleFindDirections = () => {
-        const origin = originInput.trim() === '' ? 'current+location' : originInput;
+        // A blank field reuses the origin the map already has (the
+        // visitor's coordinates once location access is allowed, or
+        // an address from a previous search). If there is no origin
+        // at all, the map falls back to showing the shop itself
+        // instead of sending Google an origin it cannot use.
+        const origin = originInput.trim() === '' ? (currentOrigin || '') : originInput;
         const destination = destinationInput.trim() === '' ? 'Allenhurst+Cleaners' : destinationInput;
         setOrigin(origin);
         setDestination(destination);
@@ -87,7 +92,7 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
     const handleResetDirections = () => {
         setOriginInput('');
         setDestinationInput('');
-        setOrigin('current+location');
+        setOrigin('');
         setDestination('Allenhurst+Cleaners');
         setMode('directions');
         logEvent('GmapEmbededToolBar', 'Reset Directions', 'Directions reset');
