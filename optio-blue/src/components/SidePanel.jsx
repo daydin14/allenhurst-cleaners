@@ -11,7 +11,7 @@ import useIsMobile from '../hooks/useIsMobile';
 import { useSidePanel } from '../contexts/SidePanelContext';
 
 // Components
-import ThemeSwitcher from './ThemeSwitcher';
+// (ThemeSwitcher now lives in the navbar — see Header.jsx.)
 
 // Utils
 import { logEvent } from '../utils/Ganalytics';
@@ -45,7 +45,6 @@ const SidePanel = () => {
         <Drawer anchor="left" open={isSidePanelOpen} onClose={handleCloseButtonClick}>
             <div className="side-panel">
                 <div className={isMobile ? "side-panel-header-mobile" : "side-panel-header"}>
-                    <ThemeSwitcher /> &emsp;
                     <IconButton onClick={handleCloseButtonClick} className="close-button">
                         <CloseIcon />
                     </IconButton>

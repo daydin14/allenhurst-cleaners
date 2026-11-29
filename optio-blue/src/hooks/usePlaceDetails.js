@@ -1,3 +1,11 @@
+// Paid Google Maps API only.
+//
+// This hook fetches live place details through the Google Maps JavaScript
+// API (PlacesService) and is used ONLY by the archived paid components in
+// src/components/GoogleMaps/Paid-GoogleCloudConsole/ (Gdetails, Gmap,
+// Greviews). It is NOT used by the free Embed map (FreeGmap /
+// GmapEmbeded), which needs no API key at runtime beyond the Embed URL.
+//
 // Dependencies
 import { useState, useEffect } from 'react';
 

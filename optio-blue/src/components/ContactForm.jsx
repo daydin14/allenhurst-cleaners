@@ -3,10 +3,7 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 
 // MUI Components
-import { Alert, Box, Button, FormControl, InputLabel, MenuItem, Select, TextField, Typography } from '@mui/material';
-
-// Constants
-import { services } from './ServicesGrid';
+import { Alert, Box, Button, TextField, Typography } from '@mui/material';
 
 // Utils
 import { logEvent } from '../utils/Ganalytics';
@@ -25,7 +22,7 @@ const emailConfig = {
 const isEmailConfigured = Boolean(emailConfig.serviceId && emailConfig.templateId && emailConfig.publicKey);
 const NOT_CONFIGURED_MESSAGE = 'Email is not set up yet — please call us at 732-531-4213 or email allenhurstcleaners@gmail.com directly.';
 
-const emptyForm = { name: '', email: '', phone: '', service: 'General inquiry', message: '' };
+const emptyForm = { name: '', email: '', phone: '', message: '' };
 
 const ContactForm = () => {
   const [form, setForm] = useState(emptyForm);
@@ -55,7 +52,7 @@ const ContactForm = () => {
     event.preventDefault();
     if (!validate()) return;
 
-    logEvent('ContactForm', 'Submit', `Service: ${form.service}, Message: ${form.message.length} characters`);
+    logEvent('ContactForm', 'Submit', `Message: ${form.message.length} characters`);
 
     // Never attempt to send without all three EmailJS values.
     if (!isEmailConfigured) {
@@ -75,17 +72,16 @@ const ContactForm = () => {
           from_email: form.email.trim(),
           reply_to: form.email.trim(),
           phone: form.phone.trim(),
-          service: form.service,
           message: form.message.trim(),
           to_email: BUSINESS_EMAIL,
         },
         { publicKey: emailConfig.publicKey },
       );
-      logEvent('ContactForm', 'Submit Success', `Service: ${form.service}`);
+      logEvent('ContactForm', 'Submit Success', 'Message sent');
       setStatus('success');
     } catch (error) {
       console.error('EmailJS send failed:', error);
-      logEvent('ContactForm', 'Submit Error', `Service: ${form.service}`);
+      logEvent('ContactForm', 'Submit Error', 'Message failed to send');
       setStatus('error');
       setStatusMessage('Sorry, your message could not be sent. Please try again, or call us at 732-531-4213.');
     }
@@ -165,23 +161,6 @@ const ContactForm = () => {
           onChange={setField('phone')}
           disabled={status === 'sending'}
         />
-        <FormControl fullWidth margin="normal">
-          <InputLabel id="contact-service-label">Service</InputLabel>
-          <Select
-            labelId="contact-service-label"
-            label="Service"
-            value={form.service}
-            onChange={setField('service')}
-            disabled={status === 'sending'}
-          >
-            <MenuItem value="General inquiry">General inquiry</MenuItem>
-            {services.map((service) => (
-              <MenuItem key={service.title} value={service.title}>
-                {service.title}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
         <TextField
           fullWidth
           label="Message"

@@ -38,7 +38,7 @@ const About = () => {
                 alt="Allenhurst Dry Cleaners hanger cover"
                 sx={{
                     width: '100%',
-                    maxWidth: 140,
+                    maxWidth: 320,
                     height: 'auto',
                     borderRadius: 2,
                     boxShadow: 2,
