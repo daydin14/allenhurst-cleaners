@@ -1,14 +1,15 @@
 // MUI Components
-import { Box, Chip, Divider, Link, List, ListItem, ListItemText, Paper, Stack, Typography } from '@mui/material';
+import { Divider, Link, List, ListItem, ListItemText, Paper, Typography } from '@mui/material';
+
+// MUI Icons
+import CreditCard from '@mui/icons-material/CreditCard';
 
 // Constants
 import ContactDetails from '../constants/ContactDetails';
 import HoursOfOperation from '../constants/HoursOfOperation';
 
-// Hours, address, phone and payment info — all from the existing
-// constants and the Home page copy. No hours, prices or payment
-// methods have been added or changed.
-const paymentMethods = ['Amex', 'Apple Pay', 'Cash', 'Checks', 'Credit and Debit Cards'];
+// Hours, address and phone info — all from the existing constants and
+// the Home page copy. No hours or prices have been added or changed.
 
 const VisitCard = () => (
   <Paper elevation={3} sx={{ p: 3, height: '100%', borderRadius: 3 }}>
@@ -44,19 +45,13 @@ const VisitCard = () => (
     </Typography>
 
     <Divider sx={{ my: 2 }} />
-    <Typography variant="body2" gutterBottom>
+    {/* The card minimum is the only payment detail that changes
+        anyone's behavior, so it stays as a single quiet line — the
+        "We accept" method chips were dropped. */}
+    <Typography variant="body2" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+      <CreditCard fontSize="small" />
       Minimum $10 for card purchases
     </Typography>
-    <Typography variant="body2" color="text.secondary" gutterBottom>
-      We accept:
-    </Typography>
-    <Box>
-      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-        {paymentMethods.map((method) => (
-          <Chip key={method} label={method} size="small" variant="outlined" />
-        ))}
-      </Stack>
-    </Box>
   </Paper>
 );
 
