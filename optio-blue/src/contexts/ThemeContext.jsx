@@ -45,37 +45,52 @@ export const ThemeContextProvider = ({ children }) => {
                     mode: themeMode,
                     ...(themeMode === 'light'
                         ? {
-                            // Light mode palette
+                            // Light mode palette — colors from the logo
+                            // (green shield #166534, deep green #0b3d20,
+                            // gold border #b08d2f, gold letters #c9a227).
                             primary: {
-                                main: '#1976d2',
+                                main: '#166534',
+                                light: '#2e7d4f',
+                                dark: '#0b3d20',
+                                contrastText: '#ffffff',
                             },
                             secondary: {
-                                main: '#dc004e',
+                                main: '#b08d2f',
+                                light: '#c9a227',
+                                dark: '#8a6d1f',
+                                contrastText: '#1c1a15',
                             },
                             background: {
-                                default: '#f5f5f5',
+                                default: '#faf8f3',
                                 paper: '#ffffff',
                             },
                             text: {
-                                primary: '#000000', // Black text for light mode
-                                secondary: '#555555', // Dark gray text for light mode
+                                primary: '#1c1a15', // Warm near-black for light mode
+                                secondary: '#5c5648', // Warm gray for light mode
                             },
                         }
                         : {
-                            // Dark mode palette
+                            // Dark mode palette — logo colors lightened for
+                            // dark backgrounds, on green-tinted dark surfaces.
                             primary: {
-                                main: '#90caf9',
+                                main: '#81c784',
+                                light: '#a5d6a7',
+                                dark: '#2e7d4f',
+                                contrastText: '#0b3d20',
                             },
                             secondary: {
-                                main: '#f48fb1',
+                                main: '#c9a227',
+                                light: '#e3c766',
+                                dark: '#8a6d1f',
+                                contrastText: '#1c1a15',
                             },
                             background: {
-                                default: '#121212',
-                                paper: '#1d1d1d',
+                                default: '#101613',
+                                paper: '#1b211c',
                             },
                             text: {
-                                primary: '#ffffff', // White text for dark mode
-                                secondary: '#aaaaaa', // Light gray text for dark mode
+                                primary: '#f5f2ea', // Warm white for dark mode
+                                secondary: '#b8b2a4', // Warm gray for dark mode
                             },
                         }),
                 },
