@@ -7,7 +7,10 @@ export const initGA = () => {
         console.error('Google Tag ID is not defined in the environment variables');
         return;
     }
-    ReactGA.initialize(googleTagId);
+    // gtag's config call sends an automatic page_view on load, so
+    // disable it — App.jsx already logs every view (including the
+    // first) itself, and leaving it on counts the first page twice.
+    ReactGA.initialize(googleTagId, { gtagOptions: { send_page_view: false } });
 };
 
 export const logPageView = () => {

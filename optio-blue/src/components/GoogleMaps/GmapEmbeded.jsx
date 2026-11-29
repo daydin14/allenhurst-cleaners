@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 
 // MUI Components
-import { Box, Skeleton } from '@mui/material';
+import { Box, Link, Skeleton, Stack, Typography } from '@mui/material';
 
 const GmapEmbeded = ({ mode, mapType, travelMode, origin, destination, height }) => {
     const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
@@ -39,11 +39,33 @@ const GmapEmbeded = ({ mode, mapType, travelMode, origin, destination, height })
         setLoaded(false);
     }, [src]);
 
+    // height "100%" means fill the wrapper: 450px on mobile (where the
+    // map stacks below the card) and the full row height on desktop
+    // (where the wrapper stretches to match the Visit Us card).
+    const wrapperHeight = height === '100%' ? { xs: 450, md: '100%' } : height;
+
+    // Without a Maps API key the embed URL is invalid and Google shows
+    // an error inside the frame, so show a friendly fallback instead:
+    // the address plus a link that opens the shop in Google Maps.
+    // (Placed after the hooks above: hooks must run on every render,
+    // so no early return may come before them.)
+    if (!apiKey) {
+        return (
+            <Box sx={{ position: 'relative', width: '100%', height: wrapperHeight, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'action.hover', borderRadius: 3 }}>
+                <Stack spacing={1} sx={{ textAlign: 'center', p: 3 }}>
+                    <Typography variant="body1">
+                        Allenhurst Cleaners — 530 Main St, Allenhurst, NJ 07711
+                    </Typography>
+                    <Link href="https://www.google.com/maps/search/?api=1&query=Allenhurst+Cleaners+530+Main+St+Allenhurst+NJ+07711" target="_blank" rel="noopener noreferrer">
+                        Open in Google Maps
+                    </Link>
+                </Stack>
+            </Box>
+        );
+    }
+
     return (
-        // height "100%" means fill the wrapper: 450px on mobile (where the
-        // map stacks below the card) and the full row height on desktop
-        // (where the wrapper stretches to match the Visit Us card).
-        <Box sx={{ position: 'relative', width: '100%', height: height === '100%' ? { xs: 450, md: '100%' } : height }}>
+        <Box sx={{ position: 'relative', width: '100%', height: wrapperHeight }}>
             {!loaded && (
                 <Skeleton
                     variant="rectangular"

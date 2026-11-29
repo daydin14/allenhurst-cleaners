@@ -23,6 +23,9 @@ import hangerPhoto from '../assets/hangerPhoto';
 import ContactDetails from '../constants/ContactDetails';
 import HoursOfOperation from '../constants/HoursOfOperation';
 
+// Utils
+import { logEvent } from '../utils/Ganalytics';
+
 // The About content, shared by the About page (see pages/About.jsx).
 // The "Who We Are" / "What We Do" copy is verbatim from the former
 // About page — nothing rewritten, nothing added. The "Where to Find Us"
@@ -154,11 +157,11 @@ const AboutSection = () => (
                     </Box>
                     <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
                         <PhoneIcon color="primary" />
-                        <Link href={`tel:${ContactDetails.phone}`}>{ContactDetails.phone}</Link>
+                        <Link href={`tel:${ContactDetails.phone}`} onClick={() => logEvent('Contact', 'Phone Tap', 'About')}>{ContactDetails.phone}</Link>
                     </Box>
                     <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
                         <EmailIcon color="primary" />
-                        <Link href={`mailto:${ContactDetails.email}`}>{ContactDetails.email}</Link>
+                        <Link href={`mailto:${ContactDetails.email}`} onClick={() => logEvent('Contact', 'Email Tap', 'About')}>{ContactDetails.email}</Link>
                     </Box>
                 </Stack>
                 <Divider sx={{ my: 2 }} />

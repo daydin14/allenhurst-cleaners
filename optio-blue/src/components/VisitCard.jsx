@@ -4,6 +4,9 @@ import { Divider, Link, List, ListItem, ListItemText, Paper, Typography } from '
 // MUI Icons
 import CreditCard from '@mui/icons-material/CreditCard';
 
+// Utils
+import { logEvent } from '../utils/Ganalytics';
+
 // Constants
 import ContactDetails from '../constants/ContactDetails';
 import HoursOfOperation from '../constants/HoursOfOperation';
@@ -21,9 +24,9 @@ const VisitCard = () => (
     </Typography>
     <Typography variant="body1" sx={{ mb: 2 }}>
       Phone:{' '}
-      <Link href={`tel:${ContactDetails.phone}`}>{ContactDetails.phone}</Link>
+      <Link href={`tel:${ContactDetails.phone}`} onClick={() => logEvent('Contact', 'Phone Tap', 'Visit Us')}>{ContactDetails.phone}</Link>
       {' · '}
-      <Link href={`mailto:${ContactDetails.email}`}>{ContactDetails.email}</Link>
+      <Link href={`mailto:${ContactDetails.email}`} onClick={() => logEvent('Contact', 'Email Tap', 'Visit Us')}>{ContactDetails.email}</Link>
     </Typography>
 
     <Divider sx={{ my: 2 }} />

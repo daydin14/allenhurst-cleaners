@@ -67,6 +67,7 @@ const Hero = () => (
             component="a"
             href={`tel:${ContactDetails.phone}`}
             clickable
+            onClick={() => logEvent('Contact', 'Phone Tap', 'Hero')}
           />
         </Stack>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
