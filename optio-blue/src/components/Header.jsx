@@ -101,7 +101,21 @@ const Header = () => {
                 </IconButton>
 
                 <Typography variant="h6" style={{ flexGrow: 1 }}>
-                    <Link to="/#home" style={{ textDecoration: 'none', color: 'inherit' }}>
+                    <Link
+                        to="/#home"
+                        style={{
+                            textDecoration: 'none',
+                            color: 'inherit',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                        }}
+                    >
+                        <img
+                            src="/favicon.svg"
+                            alt="Allenhurst Cleaners logo"
+                            style={{ height: 36, width: 'auto', display: 'block' }}
+                        />
                         Allenhurst Cleaners
                     </Link>
                 </Typography>
