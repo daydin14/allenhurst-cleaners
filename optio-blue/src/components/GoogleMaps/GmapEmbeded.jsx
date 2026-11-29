@@ -43,7 +43,10 @@ const GmapEmbeded = ({ mode, mapType, travelMode, searchQuery = 'Allenhurst Clea
     }, [src]);
 
     return (
-        <Box sx={{ position: 'relative', width: width || '100%', height }}>
+        // height "100%" means fill the wrapper: 450px on mobile (where the
+        // map stacks below the card) and the full row height on desktop
+        // (where the wrapper stretches to match the Visit Us card).
+        <Box sx={{ position: 'relative', width: width || '100%', height: height === '100%' ? { xs: 450, md: '100%' } : height }}>
             {!loaded && (
                 <Skeleton
                     variant="rectangular"
@@ -53,7 +56,7 @@ const GmapEmbeded = ({ mode, mapType, travelMode, searchQuery = 'Allenhurst Clea
             )}
             <iframe
                 width="100%"
-                height={height}
+                height="100%"
                 title='Google Maps Embedded API Map'
                 src={src}
                 frameBorder="0"
@@ -63,6 +66,7 @@ const GmapEmbeded = ({ mode, mapType, travelMode, searchQuery = 'Allenhurst Clea
                 style={{
                     display: 'block',
                     border: 0,
+                    height: '100%',
                     opacity: loaded ? 1 : 0,
                     transition: 'opacity 400ms ease',
                 }}

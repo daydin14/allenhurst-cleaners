@@ -51,7 +51,11 @@ const FreeGmap = () => {
         <Box
             sx={{
                 position: 'relative',
-                height: 450,
+                // Match the Visit Us card next to the map: on desktop the
+                // Grid row stretches and the card sets the row height, so
+                // the map fills it (height 100%). On mobile the two stack,
+                // so the map keeps its fixed 450px height.
+                height: { xs: 450, md: '100%' },
                 borderRadius: 3,
                 overflow: 'hidden',
                 boxShadow: 3,
@@ -64,7 +68,7 @@ const FreeGmap = () => {
                 travelMode={travelMode}
                 origin={origin}
                 destination={destination}
-                height={450}
+                height="100%"
             />
             {/* Floating glass controls over the map */}
             <GmapEmbededToolBar
