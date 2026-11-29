@@ -99,7 +99,7 @@ const Header = () => {
                     <MenuIcon />
                 </IconButton>
 
-                <Typography variant="h6" style={{ flexGrow: 1 }}>
+                <Typography variant="h6" style={{ flexGrow: 1, fontWeight: 700 }}>
                     <Link
                         to="/#home"
                         style={{
