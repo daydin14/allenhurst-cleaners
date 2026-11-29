@@ -1,7 +1,7 @@
 const ServiceDetails = [
     {
         title: 'Dry Cleaning',
-        description: 'Dry cleaning is a process that utilizes organic solvents other than water to clean clothes, bedding, upholstery, and other types of fabrics. This method is particularly effective for delicate fabrics that might be damaged by water or traditional washing methods. The process involves pre-treating stains, immersing the items in a solvent, and then using specialized machines to remove the solvent and any dissolved dirt.',
+        description: 'Dry cleaning is a process that utilizes 100% organic solvents other than water to clean clothes, bedding, upholstery, and other types of fabrics. This method is particularly effective for delicate fabrics that might be damaged by water or traditional washing methods. The process involves pre-treating stains, immersing the items in a solvent, and then using specialized machines to remove the solvent and any dissolved dirt.',
     },
     {
         title: 'Laundry',
