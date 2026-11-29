@@ -103,7 +103,7 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
 
     // Whether Google's suggestion dropdown is currently open: while it
     // is, Enter belongs to the dropdown (picking a suggestion), not to
-    // the Find Directions button.
+    // the Get Directions button.
     const isAutocompleteOpen = () => {
         const dropdown = document.querySelector('.pac-container');
         return Boolean(dropdown && dropdown.offsetParent !== null);
@@ -158,13 +158,6 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
         setMode('directions');
         logEvent('GmapEmbededToolBar', 'Reset Directions', 'Directions reset');
     };
-    const handleGetDirections = () => {
-        logEvent('Contact', 'Get Directions', travelMode);
-    };
-
-    // Opens the route in the visitor's own Maps app; origin is intentionally
-    // omitted so Google uses their current location.
-    const getDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=Allenhurst+Cleaners&travelmode=${travelMode || 'driving'}`;
 
     return (
         <>
@@ -307,21 +300,14 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
                         sx={{ mb: 2 }}
                     />
                     <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
-                        <Button variant="outlined" size="small" onClick={handleFindDirections}>
-                            Find Directions
-                        </Button>
                         <Button size="small" onClick={handleResetDirections}>
                             Reset
                         </Button>
                         <Button
                             variant="contained"
                             size="small"
-                            component="a"
-                            href={getDirectionsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             startIcon={<NavigationIcon />}
-                            onClick={handleGetDirections}
+                            onClick={handleFindDirections}
                             sx={{ ml: 'auto' }}
                         >
                             Get Directions
