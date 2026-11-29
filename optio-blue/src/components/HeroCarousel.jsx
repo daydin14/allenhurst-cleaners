@@ -32,14 +32,15 @@ const HeroCarousel = () => {
     const goPrev = useCallback(() => goTo(index - 1), [goTo, index]);
 
     // Autoplay: advances every 5s, pauses on hover/focus, and the timer
-    // restarts after any manual navigation (index is a dependency).
+    // restarts after any manual navigation (index is a dependency). It
+    // never runs for visitors who prefer reduced motion.
     useEffect(() => {
-        if (paused || count <= 1) return undefined;
+        if (paused || prefersReducedMotion || count <= 1) return undefined;
         const id = setInterval(() => {
             setIndex((current) => (current + 1) % count);
         }, AUTOPLAY_MS);
         return () => clearInterval(id);
-    }, [paused, index, count]);
+    }, [paused, prefersReducedMotion, index, count]);
 
     const handleKeyDown = (event) => {
         if (event.key === 'ArrowLeft') {
@@ -132,6 +133,10 @@ const HeroCarousel = () => {
                             component="img"
                             src={src}
                             alt={`Allenhurst Cleaners store — slide ${slideIndex + 1}`}
+                            // Only the first slide is needed on first
+                            // paint; the rest load lazily as the carousel
+                            // advances to them.
+                            loading={slideIndex === 0 ? 'eager' : 'lazy'}
                             sx={{
                                 display: 'block',
                                 width: '100%',

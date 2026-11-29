@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 // MUI Components
-import { Box, Container, Paper, Typography } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 import { Grid2 } from '@mui/material';
 
 // Components
@@ -14,14 +14,13 @@ import ServicesGrid from '../components/ServicesGrid';
 import VisitCard from '../components/VisitCard';
 
 // Utils
-import { logPageView, logTiming } from '../utils/Ganalytics';
+import { logTiming } from '../utils/Ganalytics';
 
 const Home = () => {
     const location = useLocation();
 
     // Google Analytics
     useEffect(() => {
-        logPageView();
         const startTime = performance.now();
         setTimeout(() => {
             const endTime = performance.now();
@@ -57,7 +56,7 @@ const Home = () => {
                     <Typography variant="body1" color="text.secondary" sx={{ textAlign: 'center', mb: 3 }}>
                         Dry cleaning, laundry, alterations and specialty care — all in one place.
                     </Typography>
-                    <ServicesGrid detailed />
+                    <ServicesGrid />
                 </Box>
             </section>
 
@@ -81,9 +80,10 @@ const Home = () => {
 
                 <Grid2 container spacing={3} sx={{ mt: 3, mb: 2 }}>
                     <Grid2 size={{ xs: 12 }}>
-                        <Paper elevation={3} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3 }}>
-                            <ContactForm />
-                        </Paper>
+                        {/* ContactForm renders its own Paper card (form and
+                            success states); no wrapper here, or the form
+                            would sit in a card inside a card. */}
+                        <ContactForm />
                     </Grid2>
                 </Grid2>
             </section>

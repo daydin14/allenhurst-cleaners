@@ -12,20 +12,16 @@ import LightModeIcon from '@mui/icons-material/LightMode';
 // Context
 import { useThemeContext } from '../contexts/ThemeContext';
 
-// Utils
-import { logEvent } from '../utils/Ganalytics';
-
 // Icon-only theme switcher: a moon in light mode (tap to go dark) and a
 // sun in dark mode (tap to go light). The button itself stays subtle;
 // the icon carries the theme color — gold for the sun, primary light
 // green for the moon. Fits both the header toolbar and the drawer.
+// (The toggle is logged once, in ThemeContext.toggleTheme.)
 const ThemeSwitcher = () => {
     const { themeMode, toggleTheme } = useThemeContext();
     const isLight = themeMode === 'light';
     const handleToggleTheme = () => {
         toggleTheme();
-        // Google Analytics
-        logEvent('ThemeSwitcher', 'Toggle Theme', isLight ? 'Dark Mode' : 'Light Mode');
     };
 
     return (

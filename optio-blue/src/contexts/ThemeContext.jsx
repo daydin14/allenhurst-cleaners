@@ -9,8 +9,25 @@ const ThemeContext = createContext();
 
 export const useThemeContext = () => useContext(ThemeContext);
 
+// The visitor's manual choice, remembered across reloads. The OS
+// preference is only a fallback for a first visit.
+const THEME_STORAGE_KEY = 'allenhurst-cleaners-theme-mode';
+
+const readStoredThemeMode = () => {
+    try {
+        const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+        if (stored === 'dark' || stored === 'light') return stored;
+    } catch {
+        // Storage unavailable (private mode, blocked) — fall through to
+        // the OS preference.
+    }
+    return null;
+};
+
 export const ThemeContextProvider = ({ children }) => {
     const getInitialThemeMode = () => {
+        const stored = readStoredThemeMode();
+        if (stored) return stored;
         const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
         return prefersDarkMode ? 'dark' : 'light';
     };
@@ -19,7 +36,11 @@ export const ThemeContextProvider = ({ children }) => {
 
     useEffect(() => {
         const handleChange = (e) => {
-            setThemeMode(e.matches ? 'dark' : 'light');
+            // An OS theme change only applies while the visitor has never
+            // picked a theme themselves — a stored choice wins.
+            if (!readStoredThemeMode()) {
+                setThemeMode(e.matches ? 'dark' : 'light');
+            }
         };
 
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -31,11 +52,14 @@ export const ThemeContextProvider = ({ children }) => {
     }, []);
 
     const toggleTheme = () => {
-        setThemeMode((prevMode) => {
-            const newMode = prevMode === 'light' ? 'dark' : 'light';
-            logEvent('ThemeContext', 'Toggle Theme', newMode === 'light' ? 'Light Mode' : 'Dark Mode');
-            return newMode;
-        });
+        const newMode = themeMode === 'light' ? 'dark' : 'light';
+        try {
+            window.localStorage.setItem(THEME_STORAGE_KEY, newMode);
+        } catch {
+            // Storage unavailable — the toggle still works for this visit.
+        }
+        logEvent('ThemeContext', 'Toggle Theme', newMode === 'light' ? 'Light Mode' : 'Dark Mode');
+        setThemeMode(newMode);
     };
 
     const theme = useMemo(

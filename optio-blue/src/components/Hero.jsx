@@ -56,7 +56,7 @@ const Hero = () => (
           Allenhurst Cleaners
         </Typography>
         <Typography variant="h6" color="text.secondary" sx={{ mt: 1, mb: 2, fontWeight: 400 }}>
-          A cornerstone of the Allenhurst community for over 40 years — dry
+          A cornerstone of the Allenhurst community since 1981 — dry
           cleaning, laundry, alterations and specialty care, all under one roof.
         </Typography>
         <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 3 }}>

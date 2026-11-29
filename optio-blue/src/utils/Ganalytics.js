@@ -11,7 +11,7 @@ export const initGA = () => {
 };
 
 export const logPageView = () => {
-    ReactGA.send({ hitType: 'pageview', page: window.location.pathname + window.location.search });
+    ReactGA.send({ hitType: 'pageview', page: window.location.pathname + window.location.search + window.location.hash });
 };
 
 export const logEvent = (category, action, label) => {

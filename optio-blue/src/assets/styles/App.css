@@ -2,9 +2,13 @@
 
 /* Smooth scrolling between the single page's sections, and room above
    each section so its heading is never hidden under the sticky header
-   (Toolbar is 56px on mobile / 64px on desktop, plus a little gap). */
-html {
-  scroll-behavior: smooth;
+   (Toolbar is 56px on mobile / 64px on desktop, plus a little gap).
+   Smooth scrolling is only enabled for visitors who have not asked
+   for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 section[id] {

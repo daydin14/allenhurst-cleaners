@@ -1,8 +1,7 @@
 // Dependencies
-import { useState } from 'react';
 
 // MUI Components
-import { Accordion, AccordionDetails, AccordionSummary, Avatar, Box, Button, Card, CardActions, CardContent, Collapse, Typography } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Avatar, Box, Card, CardContent, Typography } from '@mui/material';
 import { Grid2 } from '@mui/material';
 
 // MUI Icons
@@ -26,10 +25,6 @@ import ServiceDetails from '../constants/ServiceDetails';
 // Utils
 import { logEvent } from '../utils/Ganalytics';
 
-// The first entry in ServiceDetails is a placeholder ("Select a service
-// above for more details"), not a real service.
-export const services = ServiceDetails.filter((service) => service.title.trim() !== 'Services:');
-
 const serviceIcons = {
   'Dry Cleaning': DryCleaningIcon,
   Laundry: LocalLaundryServiceIcon,
@@ -42,22 +37,8 @@ const serviceIcons = {
   'Table & Bedding': KingBedIcon,
 };
 
-// Short description: the first sentence(s) of the existing description,
-// trimmed to ~200 characters without inventing new facts.
-function shortDescription(description) {
-  const sentences = description.match(/[^.!?]+[.!?]+/g) || [description];
-  let text = '';
-  sentences.forEach((sentence) => {
-    if (text.length + sentence.trim().length <= 200) text += `${sentence.trim()} `;
-  });
-  text = text.trim() || description.slice(0, 200);
-  return text.length < description.length ? `${text}…` : text;
-}
-
-function ServiceCard({ service, detailed }) {
-  const [expanded, setExpanded] = useState(false);
+function ServiceCard({ service }) {
   const Icon = serviceIcons[service.title] || DryCleaningIcon;
-  const full = detailed || expanded;
 
   return (
     <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', borderRadius: 3 }}>
@@ -69,32 +50,9 @@ function ServiceCard({ service, detailed }) {
           <Typography variant="h6" component="h3">{service.title}</Typography>
         </Box>
         <Typography variant="body2" color="text.secondary">
-          {full ? service.description : shortDescription(service.description)}
+          {service.description}
         </Typography>
-        {detailed ? null : (
-          <Collapse in={expanded} timeout="auto" unmountOnExit>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-              {service.description}
-            </Typography>
-          </Collapse>
-        )}
       </CardContent>
-      {/* Detailed mode has no actions row (the "Ask about" button was removed);
-          non-detailed mode keeps the Read more toggle. */}
-      {detailed ? null : (
-        <CardActions>
-          <Button
-            size="small"
-            onClick={() => {
-              setExpanded((current) => !current);
-              logEvent('ServicesGrid', 'Toggle Details', service.title);
-            }}
-            aria-expanded={expanded}
-          >
-            {expanded ? 'Show less' : 'Read more'}
-          </Button>
-        </CardActions>
-      )}
     </Card>
   );
 }
@@ -130,10 +88,10 @@ function ServiceAccordion({ service }) {
   );
 }
 
-// Grid of service cards. `detailed` shows the full existing description
-// on every card (Services page); otherwise cards show a trimmed
-// description with a Read more toggle (Home page).
-const ServicesGrid = ({ detailed = false }) => {
+// Grid of service cards on desktop (each card shows the full existing
+// description), accordion list on mobile. There is no trimmed/Read-more
+// mode anymore — the only caller renders the full descriptions.
+const ServicesGrid = () => {
   // Below the sm breakpoint the grid would be a single column of nine
   // tall cards, so show the compact accordion list instead. Desktop
   // keeps the card grid exactly as before.
@@ -142,7 +100,7 @@ const ServicesGrid = ({ detailed = false }) => {
   if (isMobile) {
     return (
       <Box>
-        {services.map((service) => (
+        {ServiceDetails.map((service) => (
           <ServiceAccordion key={service.title} service={service} />
         ))}
       </Box>
@@ -151,9 +109,9 @@ const ServicesGrid = ({ detailed = false }) => {
 
   return (
     <Grid2 container spacing={2}>
-      {services.map((service) => (
+      {ServiceDetails.map((service) => (
         <Grid2 key={service.title} size={{ xs: 12, sm: 6, md: 4 }}>
-          <ServiceCard service={service} detailed={detailed} />
+          <ServiceCard service={service} />
         </Grid2>
       ))}
     </Grid2>

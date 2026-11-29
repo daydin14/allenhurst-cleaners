@@ -1,5 +1,5 @@
 // Dependencies
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 // MUI Components
 import { Box } from '@mui/material';
@@ -12,7 +12,6 @@ import GmapEmbededToolBar from './GmapEmbededToolBar';
 import { logEvent } from '../../utils/Ganalytics';
 
 const FreeGmap = () => {
-    const mapRef = useRef(null);
     const [mode, setMode] = useState('directions');
     const [mapType, setMapType] = useState('roadmap');
     const [origin, setOrigin] = useState('');
@@ -23,19 +22,19 @@ const FreeGmap = () => {
         logEvent('Contact', 'Toggle Map Type', mapType === 'roadmap' ? 'Satellite' : 'Roadmap');
     };
 
-    // Get user's geolocation coordinates and set as origin for directions map (embeded) on page load
+    // Get the visitor's geolocation on page load and set it as the origin
+    // for the directions map, so directions from their location to the
+    // store are already set once they allow location access. The
+    // coordinates are used only as the directions origin — they are
+    // never sent to Analytics (the success event carries no location
+    // data).
     useEffect(() => {
         if (window.navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
                 (position) => {
                     const { latitude, longitude } = position.coords;
-                    const trimmedLatitude = String(latitude).trim();
-                    const trimmedLongitude = String(longitude).trim();
-                    setOrigin(`${trimmedLatitude},${trimmedLongitude}`);
-                    if (mapRef.current) {
-                        mapRef.current.setCenter({ lat: parseFloat(trimmedLatitude), lng: parseFloat(trimmedLongitude) });
-                    }
-                    logEvent('Contact', 'Geolocation Success', `Lat: ${trimmedLatitude}, Lng: ${trimmedLongitude}`);
+                    setOrigin(`${latitude},${longitude}`);
+                    logEvent('Contact', 'Geolocation Success');
                 },
                 (err) => {
                     console.error('Geolocation error:', err);

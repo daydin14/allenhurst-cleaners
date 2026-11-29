@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 // MUI Components
 import { Box, Skeleton } from '@mui/material';
 
-const GmapEmbeded = ({ mode, mapType, travelMode, searchQuery = 'Allenhurst Cleaners', origin, destination, width, height }) => {
+const GmapEmbeded = ({ mode, mapType, travelMode, origin, destination, height }) => {
     const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
     const defaultOrigin = 'current+location';
     const defaultDestination = 'Allenhurst+Cleaners';
@@ -27,9 +27,6 @@ const GmapEmbeded = ({ mode, mapType, travelMode, searchQuery = 'Allenhurst Clea
         case 'streetview':
             src = `https://www.google.com/maps/embed/v1/streetview?key=${apiKey}&location=${coordinates}&heading=${cardinalDirection}&pitch=0&fov=90`;
             break;
-        case 'search':
-            src = `https://www.google.com/maps/embed/v1/search?key=${apiKey}&q=${searchQuery}&maptype=${mapType}`;
-            break;
         default:
             src = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${origin || defaultOrigin}&destination=${destination || defaultDestination}&maptype=${mapType}&travelmode=${travelMode || 'driving'}`;
             break;
@@ -46,7 +43,7 @@ const GmapEmbeded = ({ mode, mapType, travelMode, searchQuery = 'Allenhurst Clea
         // height "100%" means fill the wrapper: 450px on mobile (where the
         // map stacks below the card) and the full row height on desktop
         // (where the wrapper stretches to match the Visit Us card).
-        <Box sx={{ position: 'relative', width: width || '100%', height: height === '100%' ? { xs: 450, md: '100%' } : height }}>
+        <Box sx={{ position: 'relative', width: '100%', height: height === '100%' ? { xs: 450, md: '100%' } : height }}>
             {!loaded && (
                 <Skeleton
                     variant="rectangular"

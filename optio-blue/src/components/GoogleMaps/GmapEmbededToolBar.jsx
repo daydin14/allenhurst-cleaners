@@ -67,14 +67,14 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
         logEvent('Contact', 'Travel Mode', nextTravelMode);
     };
 
-    // Directions Handlers
+    // Directions Handlers — note the origin/destination text is never
+    // logged: it is the visitor's own address. Only the button click
+    // itself is logged, once, with no address attached.
     const handleOriginChange = (event) => {
         setOriginInput(event.target.value);
-        logEvent('GmapEmbededToolBar', 'Origin Change', `Origin: ${event.target.value}`);
     };
     const handleDestinationChange = (event) => {
         setDestinationInput(event.target.value);
-        logEvent('GmapEmbededToolBar', 'Destination Change', `Destination: ${event.target.value}`);
     };
     const handleFindDirections = () => {
         const origin = originInput.trim() === '' ? 'current+location' : originInput;
@@ -82,7 +82,7 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
         setOrigin(origin);
         setDestination(destination);
         setMode('directions');
-        logEvent('GmapEmbededToolBar', 'Find Directions', `Origin: ${origin}, Destination: ${destination}`);
+        logEvent('GmapEmbededToolBar', 'Find Directions');
     };
     const handleResetDirections = () => {
         setOriginInput('');
