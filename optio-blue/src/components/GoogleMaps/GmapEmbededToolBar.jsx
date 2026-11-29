@@ -1,58 +1,70 @@
 // Dependencies
 import { useState } from 'react';
 
-// Hooks
-import useIsMobile from '../../hooks/useIsMobile';
+// MUI Components
+import { Box, Button, Collapse, Divider, IconButton, Paper, TextField, Tooltip, Typography } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 
-// Mui Components
-import { AppBar, Toolbar, Button, Typography, Menu, MenuItem, Switch, FormControlLabel, TextField, IconButton, InputAdornment } from '@mui/material';
-
-// Mui Icons
-import ClearIcon from '@mui/icons-material/Clear';
+// MUI Icons
+import DirectionsIcon from '@mui/icons-material/Directions';
+import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
+import DirectionsTransitIcon from '@mui/icons-material/DirectionsTransit';
+import DirectionsWalkIcon from '@mui/icons-material/DirectionsWalk';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import MapIcon from '@mui/icons-material/Map';
+import NavigationIcon from '@mui/icons-material/Navigation';
+import PlaceIcon from '@mui/icons-material/Place';
+import SatelliteAltIcon from '@mui/icons-material/SatelliteAlt';
+import StreetviewIcon from '@mui/icons-material/Streetview';
 
 // Utils
 import { logEvent } from '../../utils/Ganalytics';
 
-const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setSearchQuery, setOrigin, setDestination, mode }) => {
-    const isMobile = useIsMobile();
-    const [searchInput, setSearchInput] = useState('');
-    const [anchorEl, setAnchorEl] = useState(null);
+const MODES = [
+    { id: 'directions', label: 'Directions', icon: DirectionsIcon },
+    { id: 'place', label: 'Place', icon: PlaceIcon },
+    { id: 'streetview', label: 'Street View', icon: StreetviewIcon },
+    { id: 'view', label: 'Aerial', icon: SatelliteAltIcon },
+];
+
+const TRAVEL_MODES = [
+    { id: 'driving', label: 'Driving', icon: DirectionsCarIcon },
+    { id: 'walking', label: 'Walking', icon: DirectionsWalkIcon },
+    { id: 'transit', label: 'Transit', icon: DirectionsTransitIcon },
+];
+
+// Theme-aware glass surface shared by the floating bar and the directions panel
+const glassStyles = (theme) => ({
+    backgroundColor: alpha(theme.palette.background.paper, 0.85),
+    backdropFilter: 'blur(12px)',
+    WebkitBackdropFilter: 'blur(12px)',
+    border: `1px solid ${theme.palette.divider}`,
+    boxShadow: theme.shadows[3],
+});
+
+const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDestination, travelMode, setTravelMode, mode }) => {
+    const [panelOpen, setPanelOpen] = useState(false);
     const [originInput, setOriginInput] = useState('');
     const [destinationInput, setDestinationInput] = useState('');
 
-    // Search Bar Handlers
-    const handleSearchChange = (event) => {
-        setSearchInput(event.target.value);
-    };
-    const handleSearchSubmit = () => {
-        const query = searchInput.trim() === '' ? 'Allenhurst Cleaners' : searchInput;
-        setSearchQuery(query);
-        setMode('search');
-        logEvent('GmapEmbededToolBar', 'Search Submit', `Query: ${query}`);
-    };
-    const handleKeyPress = (event) => {
-        if (event.key === 'Enter') {
-            handleSearchSubmit();
+    // The map-type toggle only affects modes whose embed URL takes a maptype
+    // ('view' is always satellite and 'streetview' has no map type).
+    const mapTypeApplies = mode === 'place' || mode === 'directions';
+
+    // Mode Handlers
+    const handleModeClick = (nextMode) => {
+        setMode(nextMode);
+        if (nextMode !== 'directions') {
+            setPanelOpen(false);
         }
-    };
-    const handleClearSearch = () => {
-        setSearchInput('');
-        logEvent('GmapEmbededToolBar', 'Clear Search', 'Search input cleared');
+        logEvent('GmapEmbededToolBar', 'Mode Change', `Mode: ${nextMode}`);
     };
 
-    // Menu Handlers
-    const handleMenuOpen = (event) => {
-        setAnchorEl(event.currentTarget);
-        logEvent('GmapEmbededToolBar', 'Menu Open', 'Menu opened');
-    };
-    const handleMenuClose = () => {
-        setAnchorEl(null);
-        logEvent('GmapEmbededToolBar', 'Menu Close', 'Menu closed');
-    };
-    const handleMenuItemClick = (mode) => {
-        setMode(mode);
-        handleMenuClose();
-        logEvent('GmapEmbededToolBar', 'Menu Item Click', `Mode: ${mode}`);
+    // Travel Mode Handlers
+    const handleTravelModeClick = (nextTravelMode) => {
+        setTravelMode(nextTravelMode);
+        logEvent('Contact', 'Travel Mode', nextTravelMode);
     };
 
     // Directions Handlers
@@ -78,160 +90,169 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setSearchQuery, s
         setOrigin('current+location');
         setDestination('Allenhurst+Cleaners');
         setMode('directions');
-        setSearchInput('');
         logEvent('GmapEmbededToolBar', 'Reset Directions', 'Directions reset');
     };
+    const handleGetDirections = () => {
+        logEvent('Contact', 'Get Directions', travelMode);
+    };
+
+    // Opens the route in the visitor's own Maps app; origin is intentionally
+    // omitted so Google uses their current location.
+    const getDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=Allenhurst+Cleaners&travelmode=${travelMode || 'driving'}`;
 
     return (
-        <AppBar position="static">
-            <Toolbar style={{ flexDirection: 'column', alignItems: 'flex-start', width: '100%' }}>
-                {/* Map Header and Mode Toggle */}
-                <div style={{
+        <>
+            {/* Floating glass control bar over the top of the map */}
+            <Box
+                sx={(theme) => ({
+                    position: 'absolute',
+                    top: 12,
+                    left: 12,
+                    right: 12,
+                    zIndex: 2,
                     display: 'flex',
-                    width: '100%',
-                    justifyContent: 'space-between',
-                    alignItems: isMobile ? 'flex-start' : 'center',
-                    flexDirection: isMobile ? 'column' : 'row',
-                    marginTop: '15px',
-                    marginBottom: '15px'
-                }}>
-                    <Typography variant="h6" style={{ marginBottom: isMobile ? '10px' : '0' }}>Map Controls</Typography>
-                    {mode === 'directions' && (
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <Typography variant="body1" style={{ marginBottom: isMobile ? '10px' : '0' }}>
-                                Map Type: &emsp;
-                            </Typography>
-                            <FormControlLabel
-                                control={
-                                    <Switch
-                                        checked={mapType === 'satellite'}
-                                        onChange={toggleMapType}
-                                        name="mapTypeSwitch"
-                                        color="default"
-                                    />
-                                }
-                                label={`${mapType.charAt(0).toUpperCase() + mapType.slice(1)}`}
-                            />
-                        </div>
-                    )}
-                    <>
-                        <Button color="inherit" onClick={handleMenuOpen}>Map Mode</Button>
-                        <Menu
-                            anchorEl={anchorEl}
-                            open={Boolean(anchorEl)}
-                            onClose={handleMenuClose}
-                        >
-                            <MenuItem onClick={() => handleMenuItemClick('place')}>Place</MenuItem>
-                            <MenuItem onClick={() => handleMenuItemClick('directions')}>Directions</MenuItem>
-                            <MenuItem onClick={() => handleMenuItemClick('view')}>View</MenuItem>
-                            <MenuItem onClick={() => handleMenuItemClick('streetview')}>Street View</MenuItem>
-                        </Menu>
-                    </>
-                </div>
-
-                {/* Search Bar */}
-                <div style={{ display: 'flex', width: '100%', marginTop: '15px', marginBottom: '15px' }}>
-                    <TextField
-                        label="Search"
-                        variant="filled"
+                    alignItems: 'center',
+                    gap: 0.5,
+                    px: 1,
+                    py: 0.5,
+                    borderRadius: '999px',
+                    overflowX: 'auto',
+                    scrollbarWidth: 'none',
+                    '&::-webkit-scrollbar': { display: 'none' },
+                    ...glassStyles(theme),
+                })}
+            >
+                {MODES.map(({ id, label, icon: Icon }) => (
+                    <Button
+                        key={id}
                         size="small"
-                        value={searchInput}
-                        onChange={handleSearchChange}
-                        onKeyDown={handleKeyPress}
-                        style={{ flexGrow: 1, marginRight: '10px' }}
-                        slotProps={{
-                            input: {
-                                endAdornment: (
-                                    <InputAdornment position="end">
-                                        <IconButton
-                                            aria-label="clear search"
-                                            onClick={handleClearSearch}
-                                            edge="end"
-                                        >
-                                            <ClearIcon />
-                                        </IconButton>
-                                    </InputAdornment>
-                                ),
-                            },
-                        }}
-                    />
-                    <Button color="inherit" onClick={handleSearchSubmit}>Search</Button>
-                </div>
+                        startIcon={<Icon fontSize="small" />}
+                        variant={mode === id ? 'contained' : 'text'}
+                        color={mode === id ? 'primary' : 'inherit'}
+                        onClick={() => handleModeClick(id)}
+                        aria-pressed={mode === id}
+                        sx={{ flexShrink: 0, whiteSpace: 'nowrap', borderRadius: '999px', px: 1.5 }}
+                    >
+                        {label}
+                    </Button>
+                ))}
+                {mapTypeApplies && (
+                    <>
+                        <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 1 }} />
+                        <Tooltip title={mapType === 'satellite' ? 'Switch to map view' : 'Switch to satellite view'}>
+                            <IconButton
+                                size="small"
+                                onClick={toggleMapType}
+                                aria-pressed={mapType === 'satellite'}
+                                aria-label={mapType === 'satellite' ? 'Switch to map view' : 'Switch to satellite view'}
+                                sx={{ flexShrink: 0 }}
+                            >
+                                {mapType === 'satellite' ? <MapIcon /> : <SatelliteAltIcon />}
+                            </IconButton>
+                        </Tooltip>
+                    </>
+                )}
+                {mode === 'directions' && (
+                    <>
+                        <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 1 }} />
+                        <Button
+                            size="small"
+                            endIcon={panelOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                            onClick={() => setPanelOpen((open) => !open)}
+                            aria-expanded={panelOpen}
+                            sx={{ flexShrink: 0, whiteSpace: 'nowrap', borderRadius: '999px', px: 1.5 }}
+                        >
+                            Route options
+                        </Button>
+                    </>
+                )}
+            </Box>
 
-                {/* Map Controls */}
-                <div style={{ display: 'flex', width: '100%', marginTop: '15px', marginBottom: '15px' }}>
-                    {(() => {
-                        switch (mode) {
-                            case 'place':
-                            case 'search':
-                                return (
-                                    <FormControlLabel
-                                        control={
-                                            <Switch
-                                                checked={mapType === 'satellite'}
-                                                onChange={toggleMapType}
-                                                name="mapTypeSwitch"
-                                                color="default"
-                                            />
-                                        }
-                                        label={`Map Type: ${mapType.charAt(0).toUpperCase() + mapType.slice(1)}`}
-                                    />
-                                );
-                            case 'directions':
-                                return (
-                                    <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', width: '100%' }}>
-                                        <TextField
-                                            label="Origin"
-                                            variant="standard"
-                                            size="small"
-                                            value={originInput}
-                                            onChange={handleOriginChange}
-                                            onKeyDown={(event) => {
-                                                if (event.key === 'Enter') {
-                                                    handleFindDirections();
-                                                }
-                                            }}
-                                            style={{ flexGrow: 1, marginRight: isMobile ? '0' : '10px', marginBottom: isMobile ? '10px' : '0', width: '100%' }}
-                                        />
-                                        <TextField
-                                            label="Destination"
-                                            variant="standard"
-                                            size="small"
-                                            value={destinationInput}
-                                            onChange={handleDestinationChange}
-                                            onKeyDown={(event) => {
-                                                if (event.key === 'Enter') {
-                                                    handleFindDirections();
-                                                }
-                                            }}
-                                            style={{ flexGrow: 1, marginRight: isMobile ? '0' : '10px', marginBottom: isMobile ? '10px' : '0', width: '100%' }}
-                                        />
-                                        <div style={{ display: 'flex', flexDirection: isMobile ? 'row' : 'row', justifyContent: isMobile ? 'space-between' : 'flex-end', width: '100%' }}>
-                                            <>
-                                                <Button color="inherit" onClick={handleResetDirections} style={{ marginRight: '10px' }}>Reset</Button>
-                                                <Button color="inherit" onClick={handleFindDirections}>Find Directions</Button>
-                                            </>
-                                            {/* {isMobile ? (
-                                                <>
-                                                    <Button color="inherit" onClick={handleResetDirections} style={{ marginRight: '10px' }}>Reset</Button>
-                                                    <Button color="inherit" onClick={handleFindDirections}>Find Directions</Button>
-                                                </>
-                                            ) : (
-                                                <>
-                                                    <Button color="inherit" onClick={handleFindDirections} style={{ marginRight: '10px' }}>Find Directions</Button>
-                                                    <Button color="inherit" onClick={handleResetDirections}>Reset</Button>
-                                                </>
-                                            )} */}
-                                        </div>
-                                    </div>
-                                );
-                            default:
-                                return null;
-                        }
-                    })()}
-                </div>
-            </Toolbar>
-        </AppBar>
+            {/* Expandable directions panel (directions mode only, collapsed by default) */}
+            <Collapse
+                in={mode === 'directions' && panelOpen}
+                sx={{ position: 'absolute', top: 64, left: 12, right: 12, zIndex: 2 }}
+            >
+                <Paper
+                    sx={(theme) => ({
+                        p: 2,
+                        borderRadius: 4,
+                        maxWidth: 480,
+                        ...glassStyles(theme),
+                    })}
+                >
+                    <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                        How are you getting here?
+                    </Typography>
+                    <Box sx={{ display: 'flex', gap: 1, mb: 2, flexWrap: 'wrap' }}>
+                        {TRAVEL_MODES.map(({ id, label, icon: Icon }) => (
+                            <Button
+                                key={id}
+                                size="small"
+                                startIcon={<Icon fontSize="small" />}
+                                variant={travelMode === id ? 'contained' : 'outlined'}
+                                onClick={() => handleTravelModeClick(id)}
+                                aria-pressed={travelMode === id}
+                                sx={{ borderRadius: '999px' }}
+                            >
+                                {label}
+                            </Button>
+                        ))}
+                    </Box>
+                    <TextField
+                        label="Origin"
+                        variant="outlined"
+                        size="small"
+                        fullWidth
+                        value={originInput}
+                        onChange={handleOriginChange}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter') {
+                                handleFindDirections();
+                            }
+                        }}
+                        placeholder="Current location"
+                        sx={{ mb: 1.5 }}
+                    />
+                    <TextField
+                        label="Destination"
+                        variant="outlined"
+                        size="small"
+                        fullWidth
+                        value={destinationInput}
+                        onChange={handleDestinationChange}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter') {
+                                handleFindDirections();
+                            }
+                        }}
+                        placeholder="Allenhurst Cleaners"
+                        sx={{ mb: 2 }}
+                    />
+                    <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
+                        <Button variant="outlined" size="small" onClick={handleFindDirections}>
+                            Find Directions
+                        </Button>
+                        <Button size="small" onClick={handleResetDirections}>
+                            Reset
+                        </Button>
+                        <Button
+                            variant="contained"
+                            size="small"
+                            component="a"
+                            href={getDirectionsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            startIcon={<NavigationIcon />}
+                            onClick={handleGetDirections}
+                            sx={{ ml: 'auto' }}
+                        >
+                            Get Directions
+                        </Button>
+                    </Box>
+                </Paper>
+            </Collapse>
+        </>
     );
 };
 

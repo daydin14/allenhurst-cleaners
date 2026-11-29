@@ -1,6 +1,9 @@
 // Dependencies
 import { useState, useRef, useEffect } from 'react';
 
+// MUI Components
+import { Box } from '@mui/material';
+
 // Components
 import GmapEmbeded from './GmapEmbeded';
 import GmapEmbededToolBar from './GmapEmbededToolBar';
@@ -12,9 +15,9 @@ const FreeGmap = () => {
     const mapRef = useRef(null);
     const [mode, setMode] = useState('directions');
     const [mapType, setMapType] = useState('roadmap');
-    const [searchQuery, setSearchQuery] = useState('Allenhurst Cleaners');
     const [origin, setOrigin] = useState('');
     const [destination, setDestination] = useState('');
+    const [travelMode, setTravelMode] = useState('driving');
     const toggleMapType = () => {
         setMapType((prevType) => (prevType === 'roadmap' ? 'satellite' : 'roadmap'));
         logEvent('Contact', 'Toggle Map Type', mapType === 'roadmap' ? 'Satellite' : 'Roadmap');
@@ -45,27 +48,36 @@ const FreeGmap = () => {
     }, []);
 
     return (
-        <>
+        <Box
+            sx={{
+                position: 'relative',
+                height: 450,
+                borderRadius: 3,
+                overflow: 'hidden',
+                boxShadow: 3,
+            }}
+        >
             {/* Embeded Google Maps */}
             <GmapEmbeded
                 mode={mode}
                 mapType={mapType}
-                searchQuery={searchQuery}
+                travelMode={travelMode}
                 origin={origin}
                 destination={destination}
                 height={450}
             />
-            {/* Tool bar controls */}
+            {/* Floating glass controls over the map */}
             <GmapEmbededToolBar
                 setMode={setMode}
                 mapType={mapType}
                 toggleMapType={toggleMapType}
-                setSearchQuery={setSearchQuery}
                 setOrigin={setOrigin}
                 setDestination={setDestination}
+                travelMode={travelMode}
+                setTravelMode={setTravelMode}
                 mode={mode}
             />
-        </>
+        </Box>
     );
 };
 
