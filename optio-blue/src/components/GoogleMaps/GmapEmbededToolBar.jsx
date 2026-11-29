@@ -1,5 +1,5 @@
 // Dependencies
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // MUI Components
 import { Box, Button, Collapse, Divider, IconButton, Paper, TextField, Tooltip, Typography } from '@mui/material';
@@ -20,6 +20,7 @@ import StreetviewIcon from '@mui/icons-material/Streetview';
 
 // Utils
 import { logEvent } from '../../utils/Ganalytics';
+import { loadGooglePlaces } from '../../utils/loadGooglePlaces';
 
 const MODES = [
     { id: 'directions', label: 'Directions', icon: DirectionsIcon },
@@ -47,6 +48,66 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
     const [panelOpen, setPanelOpen] = useState(false);
     const [originInput, setOriginInput] = useState('');
     const [destinationInput, setDestinationInput] = useState('');
+    const [placesReady, setPlacesReady] = useState(false);
+    const originRef = useRef(null);
+    const destinationRef = useRef(null);
+    const placesAttached = useRef(false);
+
+    // Address autocomplete (Places API): load the Maps JavaScript API
+    // only when the visitor first opens the Route options panel, so
+    // the extra script — and any Autocomplete usage — never happens
+    // for visitors who never look for directions.
+    useEffect(() => {
+        if (!panelOpen) return undefined;
+        let cancelled = false;
+        loadGooglePlaces().then((ok) => {
+            if (!cancelled && ok) setPlacesReady(true);
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [panelOpen]);
+
+    // Attach the classic Autocomplete widget to the two fields once the
+    // Places library is loaded. It keeps the existing MUI TextFields —
+    // Google renders its suggestion dropdown under the focused field —
+    // and picking a suggestion fills the field with the full formatted
+    // address. Restricted to US results, which is all this shop needs.
+    // (The newer PlaceAutocompleteElement would replace the inputs
+    // entirely, so the classic widget is the better fit here.)
+    useEffect(() => {
+        if (!placesReady || placesAttached.current) return undefined;
+        const originEl = originRef.current;
+        const destinationEl = destinationRef.current;
+        if (!originEl || !destinationEl || !window.google?.maps?.places) return undefined;
+        placesAttached.current = true;
+        const listeners = [];
+        const attach = (element, setValue) => {
+            const autocomplete = new window.google.maps.places.Autocomplete(element, {
+                fields: ['formatted_address'],
+                componentRestrictions: { country: 'us' },
+            });
+            listeners.push(
+                autocomplete.addListener('place_changed', () => {
+                    const place = autocomplete.getPlace();
+                    if (place?.formatted_address) setValue(place.formatted_address);
+                })
+            );
+        };
+        attach(originEl, setOriginInput);
+        attach(destinationEl, setDestinationInput);
+        return () => {
+            listeners.forEach((listener) => window.google.maps.event.removeListener(listener));
+        };
+    }, [placesReady]);
+
+    // Whether Google's suggestion dropdown is currently open: while it
+    // is, Enter belongs to the dropdown (picking a suggestion), not to
+    // the Find Directions button.
+    const isAutocompleteOpen = () => {
+        const dropdown = document.querySelector('.pac-container');
+        return Boolean(dropdown && dropdown.offsetParent !== null);
+    };
 
     // The map-type toggle only affects modes whose embed URL takes a maptype
     // ('view' is always satellite and 'streetview' has no map type).
@@ -219,9 +280,10 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
                         size="small"
                         fullWidth
                         value={originInput}
+                        inputRef={originRef}
                         onChange={handleOriginChange}
                         onKeyDown={(event) => {
-                            if (event.key === 'Enter') {
+                            if (event.key === 'Enter' && !isAutocompleteOpen()) {
                                 handleFindDirections();
                             }
                         }}
@@ -234,9 +296,10 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
                         size="small"
                         fullWidth
                         value={destinationInput}
+                        inputRef={destinationRef}
                         onChange={handleDestinationChange}
                         onKeyDown={(event) => {
-                            if (event.key === 'Enter') {
+                            if (event.key === 'Enter' && !isAutocompleteOpen()) {
                                 handleFindDirections();
                             }
                         }}
