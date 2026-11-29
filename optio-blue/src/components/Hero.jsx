@@ -28,11 +28,12 @@ const Hero = () => (
     <Grid2 container spacing={3} alignItems="center">
       <Grid2 size={{ xs: 12, md: 6 }} sx={{ position: 'relative' }}>
         {/* Decorative shield watermark behind the headline — faint ghost
-            of the logo; empty alt + aria-hidden because it is purely
-            decorative and the logo already appears in the header. */}
+            of the logo lockup (shield + "EST. 1981"); empty alt +
+            aria-hidden because it is purely decorative and the logo
+            already appears in the header. */}
         <Box
           component="img"
-          src="/favicon.svg"
+          src="/watermark.svg"
           alt=""
           aria-hidden="true"
           className="hero-watermark"
