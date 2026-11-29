@@ -2,7 +2,6 @@
 
 // MUI Components
 import { Box, Card, Divider, Link, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
-import { Grid2 } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 
 // MUI Icons
@@ -11,28 +10,28 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import ContentCutIcon from '@mui/icons-material/ContentCut';
 import DryCleaningIcon from '@mui/icons-material/DryCleaning';
 import EmailIcon from '@mui/icons-material/Email';
-import GridViewIcon from '@mui/icons-material/GridView';
 import Inventory2Icon from '@mui/icons-material/Inventory2';
 import LocalLaundryServiceIcon from '@mui/icons-material/LocalLaundryService';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import PhoneIcon from '@mui/icons-material/Phone';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 
-// Components
-import Tile from './Tile';
+// Assets
+import hangerPhoto from '../assets/hangerPhoto';
 
 // Constants
-import AboutTileDetails from '../constants/AboutTileDetails';
 import ContactDetails from '../constants/ContactDetails';
 import HoursOfOperation from '../constants/HoursOfOperation';
 
 // The About content, shared by the About page (see pages/About.jsx).
-// The "Who We Are" / "What We Do" / "What Can We Provide" copy is
-// verbatim from the former About page — nothing rewritten, nothing
-// added. The "Where to Find Us" block is built only from the existing
-// ContactDetails and HoursOfOperation constants. The layout here is
-// component-driven (icon-chip section headers, Cards, icon rows and
-// lists); only the presentation changed, not the words.
+// The "Who We Are" / "What We Do" copy is verbatim from the former
+// About page — nothing rewritten, nothing added. The "Where to Find Us"
+// block is built only from the existing ContactDetails and
+// HoursOfOperation constants. The layout here is component-driven
+// (icon-chip section headers, Cards, icon rows and lists); only the
+// presentation changed, not the words. The hanger cover photo lives
+// inside the "Who We Are" card, beside the text on desktop and above
+// it on mobile.
 
 // Soft circular chip holding a theme-colored icon
 const IconChip = ({ children, size = 48 }) => (
@@ -93,12 +92,29 @@ const AboutSection = () => (
         <Box component="section" id="who" sx={{ mb: 5 }}>
             <SectionHeader icon={<StorefrontIcon />} title="Who We Are:" />
             <Card elevation={2} sx={{ borderRadius: 3, p: { xs: 2, sm: 3 } }}>
-                <Typography variant="body1" sx={{ mb: 2 }}>
-                    Located in the heart of Allenhurst, NJ, Allenhurst Dry Cleaners has been a cornerstone of the community since 1981 — 45 years and counting. What began as a simple storefront for basic dry cleaning has evolved into a comprehensive multi-service production plant.
-                </Typography>
-                <Typography variant="body1">
-                    Our commitment to excellence is reflected in our use of all organic solvents, ensuring a deep and thorough cleaning that revitalizes both old and new fabrics, textiles, and clothing. We pride ourselves on our rich history and our dedication to providing top-notch services to our valued customers.
-                </Typography>
+                <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3, alignItems: 'center' }}>
+                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                        <Typography variant="body1" sx={{ mb: 2 }}>
+                            Located in the heart of Allenhurst, NJ, Allenhurst Dry Cleaners has been a cornerstone of the community since 1981 — 45 years and counting. What began as a simple storefront for basic dry cleaning has evolved into a comprehensive multi-service production plant.
+                        </Typography>
+                        <Typography variant="body1">
+                            Our commitment to excellence is reflected in our use of all organic solvents, ensuring a deep and thorough cleaning that revitalizes both old and new fabrics, textiles, and clothing. We pride ourselves on our rich history and our dedication to providing top-notch services to our valued customers.
+                        </Typography>
+                    </Box>
+                    <Box
+                        component="img"
+                        src={hangerPhoto}
+                        alt="Allenhurst Dry Cleaners hanger cover"
+                        sx={{
+                            width: '100%',
+                            maxWidth: 320,
+                            height: 'auto',
+                            flexShrink: 0,
+                            borderRadius: 2,
+                            boxShadow: 2,
+                        }}
+                    />
+                </Box>
             </Card>
         </Box>
 
@@ -122,25 +138,6 @@ const AboutSection = () => (
                         </Box>
                     ))}
                 </Stack>
-            </Card>
-        </Box>
-
-        {/* What Can We Provide */}
-        <Box component="section" id="provide" sx={{ mb: 5 }}>
-            <SectionHeader icon={<GridViewIcon />} title="What Can We Provide:" />
-            <Card elevation={2} sx={{ borderRadius: 3, p: { xs: 2, sm: 3 } }}>
-                <Grid2 container spacing={2} display={'flex'} justifyContent={'center'} alignContent={'center'}>
-                    {AboutTileDetails.map((tile, index) => (
-                        <Grid2 item key={index} xs={6} sm={4} md={3} lg={3} xl={3}>
-                            <Tile
-                                frontText={tile.frontText}
-                                backText={tile.backText}
-                                backgroundImage={tile.backgroundImage}
-                                reverse={index % 2 === 1} // Apply reverse class to every other tile
-                            />
-                        </Grid2>
-                    ))}
-                </Grid2>
             </Card>
         </Box>
 

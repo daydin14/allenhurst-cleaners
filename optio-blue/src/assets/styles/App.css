@@ -1,5 +1,4 @@
 @import "./components/SidePanel.css";
-@import "./components/Tile.css";
 
 /* Smooth scrolling between the single page's sections, and room above
    each section so its heading is never hidden under the sticky header
