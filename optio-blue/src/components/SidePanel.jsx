@@ -16,25 +16,23 @@ import ThemeSwitcher from './ThemeSwitcher';
 // Utils
 import { logEvent } from '../utils/Ganalytics';
 
-// In page order: Home, Services, About, Contact. Home/Services/Contact
-// are anchor links to sections on the home page; About is its own page.
-const sections = [
+// The drawer links: Home (anchor to the home page) and About (its own
+// page).
+const pages = [
     { id: 'home', label: 'Home', to: '/#home' },
-    { id: 'services', label: 'Services', to: '/#services' },
     { id: 'about', label: 'About', to: '/about' },
-    { id: 'visit', label: 'Contact', to: '/#visit' },
 ];
 
 const SidePanel = () => {
     const { isSidePanelOpen, closeSidePanel } = useSidePanel();
     const isMobile = useIsMobile();
 
-    const handleLinkClick = (section) => {
+    const handleLinkClick = (page) => {
         closeSidePanel();
-        // Anchor links log a section navigation; the About page visit is
-        // logged by the page-view call on route change (see App.jsx).
-        if (section.id !== 'about') {
-            logEvent('Navigation', 'Go to section', section.id);
+        // The Home anchor logs a section navigation; the About page visit
+        // is logged by the page-view call on route change (see App.jsx).
+        if (page.id !== 'about') {
+            logEvent('Navigation', 'Go to section', page.id);
         }
     };
 
@@ -47,19 +45,19 @@ const SidePanel = () => {
         <Drawer anchor="left" open={isSidePanelOpen} onClose={handleCloseButtonClick}>
             <div className="side-panel">
                 <div className={isMobile ? "side-panel-header-mobile" : "side-panel-header"}>
-                    {!isMobile && <ThemeSwitcher />} &emsp;
+                    <ThemeSwitcher /> &emsp;
                     <IconButton onClick={handleCloseButtonClick} className="close-button">
                         <CloseIcon />
                     </IconButton>
                 </div>
                 <List>
-                    {sections.map((section) => (
+                    {pages.map((page) => (
                         <ListItem
-                            key={section.id}
+                            key={page.id}
                             button
                             component={Link}
-                            to={section.to}
-                            onClick={() => handleLinkClick(section)}
+                            to={page.to}
+                            onClick={() => handleLinkClick(page)}
                             sx={{
                                 color: 'text.primary',
                                 textAlign: 'center',
@@ -71,7 +69,7 @@ const SidePanel = () => {
                                 },
                             }}
                         >
-                            <ListItemText primary={section.label} />
+                            <ListItemText primary={page.label} />
                         </ListItem>
                     ))}
                 </List>

@@ -7,22 +7,17 @@ import { Button, Box } from '@mui/material';
 // Utils
 import { logEvent } from '../utils/Ganalytics';
 
-// In page order: Home, Services, About, Contact. Home/Services/Contact
-// are anchor links to sections on the home page; About is its own page.
+// In page order: Home, Services, Contact. All are anchor links to
+// sections on the home page.
 const sections = [
     { id: 'home', label: 'Home', to: '/#home' },
     { id: 'services', label: 'Services', to: '/#services' },
-    { id: 'about', label: 'About', to: '/about' },
     { id: 'visit', label: 'Contact', to: '/#visit' },
 ];
 
 const NavMenu = ({ onClick, activeSection }) => {
     const handleClick = (section) => {
-        // Anchor links log a section navigation; the About page visit is
-        // logged by the page-view call on route change (see App.jsx).
-        if (section.id !== 'about') {
-            logEvent('Navigation', 'Go to section', section.id);
-        }
+        logEvent('Navigation', 'Go to section', section.id);
         if (onClick) onClick();
     };
 
