@@ -3,7 +3,14 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 
 // MUI Components
-import { Alert, Box, Button, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, InputAdornment, Paper, TextField, Typography } from '@mui/material';
+
+// MUI Icons
+import EmailIcon from '@mui/icons-material/Email';
+import MessageIcon from '@mui/icons-material/Message';
+import PersonIcon from '@mui/icons-material/Person';
+import PhoneIcon from '@mui/icons-material/Phone';
+import SendIcon from '@mui/icons-material/Send';
 
 // Utils
 import { logEvent } from '../utils/Ganalytics';
@@ -97,7 +104,7 @@ const ContactForm = () => {
 
   if (status === 'success') {
     return (
-      <>
+      <Paper elevation={3} sx={{ p: 3, borderRadius: 3 }}>
         <Typography variant="h5" gutterBottom>
           Send Us a Message
         </Typography>
@@ -107,12 +114,12 @@ const ContactForm = () => {
         <Button variant="outlined" onClick={handleSendAnother}>
           Send another message
         </Button>
-      </>
+      </Paper>
     );
   }
 
   return (
-    <>
+    <Paper elevation={3} sx={{ p: 3, borderRadius: 3 }}>
       <Typography variant="h5" gutterBottom>
         Send Us a Message
       </Typography>
@@ -127,31 +134,47 @@ const ContactForm = () => {
         </Alert>
       )}
       <form onSubmit={handleSubmit} noValidate>
-        <TextField
-          fullWidth
-          label="Name"
-          name="name"
-          margin="normal"
-          required
-          value={form.name}
-          onChange={setField('name')}
-          error={Boolean(errors.name)}
-          helperText={errors.name}
-          disabled={status === 'sending'}
-        />
-        <TextField
-          fullWidth
-          label="Email"
-          name="email"
-          type="email"
-          margin="normal"
-          required
-          value={form.email}
-          onChange={setField('email')}
-          error={Boolean(errors.email)}
-          helperText={errors.email}
-          disabled={status === 'sending'}
-        />
+        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
+          <TextField
+            fullWidth
+            label="Name"
+            name="name"
+            margin="normal"
+            required
+            value={form.name}
+            onChange={setField('name')}
+            error={Boolean(errors.name)}
+            helperText={errors.name}
+            disabled={status === 'sending'}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <PersonIcon />
+                </InputAdornment>
+              ),
+            }}
+          />
+          <TextField
+            fullWidth
+            label="Email"
+            name="email"
+            type="email"
+            margin="normal"
+            required
+            value={form.email}
+            onChange={setField('email')}
+            error={Boolean(errors.email)}
+            helperText={errors.email}
+            disabled={status === 'sending'}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <EmailIcon />
+                </InputAdornment>
+              ),
+            }}
+          />
+        </Box>
         <TextField
           fullWidth
           label="Phone"
@@ -164,6 +187,13 @@ const ContactForm = () => {
           error={Boolean(errors.phone)}
           helperText={errors.phone}
           disabled={status === 'sending'}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <PhoneIcon />
+              </InputAdornment>
+            ),
+          }}
         />
         <TextField
           fullWidth
@@ -178,14 +208,21 @@ const ContactForm = () => {
           error={Boolean(errors.message)}
           helperText={errors.message}
           disabled={status === 'sending'}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <MessageIcon />
+              </InputAdornment>
+            ),
+          }}
         />
         <Box display="flex" justifyContent="flex-end" mt={2}>
-          <Button type="submit" variant="contained" color="primary" disabled={status === 'sending'}>
+          <Button type="submit" variant="contained" color="primary" disabled={status === 'sending'} endIcon={<SendIcon />}>
             {status === 'sending' ? 'Sending…' : 'Send Message'}
           </Button>
         </Box>
       </form>
-    </>
+    </Paper>
   );
 };
 
