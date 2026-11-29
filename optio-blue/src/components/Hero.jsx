@@ -2,7 +2,7 @@
 import { Link as RouterLink } from 'react-router-dom';
 
 // MUI Components
-import { Button, Chip, Paper, Stack, Typography } from '@mui/material';
+import { Box, Button, Chip, Paper, Stack, Typography } from '@mui/material';
 import { Grid2 } from '@mui/material';
 
 // Components
@@ -26,7 +26,28 @@ const Hero = () => (
     }}
   >
     <Grid2 container spacing={3} alignItems="center">
-      <Grid2 size={{ xs: 12, md: 6 }}>
+      <Grid2 size={{ xs: 12, md: 6 }} sx={{ position: 'relative' }}>
+        {/* Decorative shield watermark behind the headline — faint ghost
+            of the logo; empty alt + aria-hidden because it is purely
+            decorative and the logo already appears in the header. */}
+        <Box
+          component="img"
+          src="/favicon.svg"
+          alt=""
+          aria-hidden="true"
+          className="hero-watermark"
+          sx={{
+            position: 'absolute',
+            top: -16,
+            right: -8,
+            width: { xs: 200, md: 260 },
+            height: 'auto',
+            opacity: 0.07,
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        />
+        <Box sx={{ position: 'relative', zIndex: 1 }}>
         <Typography variant="overline" color="primary" sx={{ fontWeight: 700, letterSpacing: 2 }}>
           Your local dry cleaners
         </Typography>
@@ -67,6 +88,7 @@ const Hero = () => (
             Contact Us
           </Button>
         </Stack>
+        </Box>
       </Grid2>
       <Grid2 size={{ xs: 12, md: 6 }}>
         <HeroCarousel />
