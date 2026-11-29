@@ -52,7 +52,13 @@ const GmapEmbeded = ({ mode, mapType, travelMode, origin, destination, height })
     if (!apiKey) {
         return (
             <Box sx={{ position: 'relative', width: '100%', height: wrapperHeight, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'action.hover', borderRadius: 3 }}>
-                <Stack spacing={1} sx={{ textAlign: 'center', p: 3 }}>
+                <Stack spacing={1} sx={{ textAlign: 'center', p: 3, alignItems: 'center' }}>
+                    <Box
+                        component="img"
+                        src="/favicon.svg"
+                        alt="Allenhurst Cleaners logo"
+                        sx={{ height: 48, width: 'auto' }}
+                    />
                     <Typography variant="body1">
                         Allenhurst Cleaners — 530 Main St, Allenhurst, NJ 07711
                     </Typography>
