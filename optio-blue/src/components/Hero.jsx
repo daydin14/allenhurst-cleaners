@@ -18,7 +18,7 @@ const Hero = () => (
   <Paper
     elevation={3}
     sx={{
-      mt: 2,
+      mt: 5,
       mb: 3,
       p: { xs: 2, sm: 3, md: 4 },
       borderRadius: 3,

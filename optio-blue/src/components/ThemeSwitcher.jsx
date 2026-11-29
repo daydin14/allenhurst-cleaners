@@ -1,7 +1,13 @@
 // Dependencies
 
 // MUI Components
-import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import { alpha } from '@mui/material/styles';
+
+// MUI Icons
+import DarkModeIcon from '@mui/icons-material/DarkMode';
+import LightModeIcon from '@mui/icons-material/LightMode';
 
 // Context
 import { useThemeContext } from '../contexts/ThemeContext';
@@ -9,39 +15,39 @@ import { useThemeContext } from '../contexts/ThemeContext';
 // Utils
 import { logEvent } from '../utils/Ganalytics';
 
+// Icon-only theme switcher: a moon in light mode (tap to go dark) and a
+// sun in dark mode (tap to go light). The button itself stays subtle;
+// the icon carries the theme color — gold for the sun, primary light
+// green for the moon. Fits both the header toolbar and the drawer.
 const ThemeSwitcher = () => {
     const { themeMode, toggleTheme } = useThemeContext();
+    const isLight = themeMode === 'light';
     const handleToggleTheme = () => {
         toggleTheme();
         // Google Analytics
-        logEvent('ThemeSwitcher', 'Toggle Theme', themeMode === 'light' ? 'Dark Mode' : 'Light Mode');
+        logEvent('ThemeSwitcher', 'Toggle Theme', isLight ? 'Dark Mode' : 'Light Mode');
     };
 
     return (
-        <>
-            <Button
-                variant="contained"
+        <Tooltip title={isLight ? 'Switch to dark mode' : 'Switch to light mode'}>
+            <IconButton
                 onClick={handleToggleTheme}
-                sx={{
-                    backgroundColor: (theme) =>
-                        theme.palette.mode === 'light'
-                            ? theme.palette.grey[800] // Darker color for light mode
-                            : theme.palette.primary.main, // Original blue for dark mode
-                    color: (theme) =>
-                        theme.palette.mode === 'light'
-                            ? theme.palette.primary.contrastText
-                            : theme.palette.primary.contrastText,
+                aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+                color="inherit"
+                sx={(theme) => ({
+                    backgroundColor: alpha(theme.palette.background.paper, 0.35),
                     '&:hover': {
-                        backgroundColor: (theme) =>
-                            theme.palette.mode === 'light'
-                                ? theme.palette.grey[900] // Even darker color for hover in light mode
-                                : theme.palette.primary.dark, // Darker blue for hover in dark mode
+                        backgroundColor: alpha(theme.palette.background.paper, 0.6),
                     },
-                }}
+                })}
             >
-                {themeMode === 'light' ? 'Dark' : 'Light'} Mode
-            </Button>
-        </>
+                {isLight ? (
+                    <DarkModeIcon sx={{ color: (theme) => theme.palette.primary.light }} />
+                ) : (
+                    <LightModeIcon sx={{ color: (theme) => theme.palette.secondary.light }} />
+                )}
+            </IconButton>
+        </Tooltip>
     );
 };
 

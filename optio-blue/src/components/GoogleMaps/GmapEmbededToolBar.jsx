@@ -102,13 +102,20 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
 
     return (
         <>
-            {/* Floating glass control bar over the top of the map */}
+            {/* Floating glass control bar docked to the bottom of the map.
+                Compact and centered (never full-width) so Google's own
+                corner controls — zoom bottom-right, logo/terms
+                bottom-left — stay visible and clickable. On very narrow
+                screens the bar leaves extra room at the sides and scrolls
+                horizontally instead of covering the corners. */}
             <Box
                 sx={(theme) => ({
                     position: 'absolute',
-                    top: 12,
-                    left: 12,
-                    right: 12,
+                    bottom: 12,
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    width: 'fit-content',
+                    maxWidth: { xs: 'calc(100% - 96px)', sm: 'calc(100% - 24px)' },
                     zIndex: 2,
                     display: 'flex',
                     alignItems: 'center',
@@ -157,7 +164,7 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
                         <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 1 }} />
                         <Button
                             size="small"
-                            endIcon={panelOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                            endIcon={panelOpen ? <ExpandMoreIcon /> : <ExpandLessIcon />}
                             onClick={() => setPanelOpen((open) => !open)}
                             aria-expanded={panelOpen}
                             sx={{ flexShrink: 0, whiteSpace: 'nowrap', borderRadius: '999px', px: 1.5 }}
@@ -168,10 +175,12 @@ const GmapEmbededToolBar = ({ setMode, mapType, toggleMapType, setOrigin, setDes
                 )}
             </Box>
 
-            {/* Expandable directions panel (directions mode only, collapsed by default) */}
+            {/* Expandable directions panel (directions mode only, collapsed
+                by default). Anchored above the docked bar so it opens
+                upward from it, centered the same way. */}
             <Collapse
                 in={mode === 'directions' && panelOpen}
-                sx={{ position: 'absolute', top: 64, left: 12, right: 12, zIndex: 2 }}
+                sx={{ position: 'absolute', bottom: 64, left: '50%', transform: 'translateX(-50%)', width: 'min(480px, calc(100% - 24px))', zIndex: 2 }}
             >
                 <Paper
                     sx={(theme) => ({

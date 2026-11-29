@@ -14,7 +14,7 @@ import hangerPhoto from '../assets/hangerPhoto';
 // The About page: renders the shared About content (see AboutSection),
 // which is the single source for the "Who We Are" / "What We Do" /
 // "What Can We Provide" copy — it is not duplicated here. The hanger
-// cover photo sits centered above it as the featured brand image.
+// cover photo sits centered above it as a small brand accent.
 const About = () => {
     const location = useLocation();
 
@@ -38,10 +38,10 @@ const About = () => {
                 alt="Allenhurst Dry Cleaners hanger cover"
                 sx={{
                     width: '100%',
-                    maxWidth: 480,
+                    maxWidth: 140,
                     height: 'auto',
                     borderRadius: 2,
-                    boxShadow: 3,
+                    boxShadow: 2,
                 }}
             />
         </Box>

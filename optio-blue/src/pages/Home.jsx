@@ -67,7 +67,7 @@ const Home = () => {
                     Contact Us!
                 </Typography>
                 <Typography variant="body1" color="text.secondary" sx={{ textAlign: 'center', mb: 3 }}>
-                    Questions about a service, an alteration, or your order? Send us a message or stop by the shop.
+                    Questions about a service, an alteration, or your order? Give us a call or stop by the shop.
                 </Typography>
 
                 <Grid2 container spacing={3} alignItems="stretch">

@@ -94,7 +94,15 @@ const Tile = ({ frontText, backText, backgroundImage, reverse, moreInfo }) => {
 
     return (
         <>
-            <Box ref={tileRef} className={`tile ${reverse ? 'reverse' : ''}`} onClick={handleOpen}>
+            <Box
+                ref={tileRef}
+                className={`tile ${reverse ? 'reverse' : ''}`}
+                onClick={handleOpen}
+                sx={{
+                    transition: 'transform 0.2s ease',
+                    '&:hover': { transform: 'translateY(-4px)' },
+                }}
+            >
                 <Box className="tile-inner">
                     <Box className="tile-front" style={{ backgroundImage: `url(${backgroundImage})` }}>
                         <Typography variant="h5" color="inherit">
