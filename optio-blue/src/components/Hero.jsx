@@ -2,21 +2,17 @@
 import { Link as RouterLink } from 'react-router-dom';
 
 // MUI Components
-import { Box, Button, Chip, Paper, Stack, Typography } from '@mui/material';
+import { Button, Chip, Paper, Stack, Typography } from '@mui/material';
 import { Grid2 } from '@mui/material';
 
-// Carousel Styles and Component
-import 'react-responsive-carousel/lib/styles/carousel.min.css';
-import { Carousel } from 'react-responsive-carousel';
+// Components
+import HeroCarousel from './HeroCarousel';
 
 // Constants
 import ContactDetails from '../constants/ContactDetails';
 
 // Utils
-import images from '../utils/ImportImages';
 import { logEvent } from '../utils/Ganalytics';
-
-const carouselImages = Object.values(images);
 
 const Hero = () => (
   <Paper
@@ -73,20 +69,7 @@ const Hero = () => (
         </Stack>
       </Grid2>
       <Grid2 size={{ xs: 12, md: 6 }}>
-        <Box sx={{ borderRadius: 2, overflow: 'hidden' }}>
-          <Carousel showThumbs={false} emulateTouch autoPlay infiniteLoop showStatus={false}>
-            {carouselImages.map((src, index) => (
-              <div key={index}>
-                <img
-                  className="carousel-image"
-                  src={src}
-                  alt={`Allenhurst Cleaners store — slide ${index + 1}`}
-                  style={{ maxHeight: 380, objectFit: 'cover', width: '100%' }}
-                />
-              </div>
-            ))}
-          </Carousel>
-        </Box>
+        <HeroCarousel />
       </Grid2>
     </Grid2>
   </Paper>
