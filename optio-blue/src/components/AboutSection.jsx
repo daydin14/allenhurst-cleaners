@@ -5,6 +5,7 @@ import { Box, Card, Divider, Link, List, ListItem, ListItemText, Stack, Typograp
 import { alpha } from '@mui/material/styles';
 
 // MUI Icons
+import AccessibleIcon from '@mui/icons-material/Accessible';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import ContentCutIcon from '@mui/icons-material/ContentCut';
@@ -183,6 +184,10 @@ const AboutSection = () => (
                     Alterations: Monday–Saturday, 10:00 AM – 3:00 PM
                     <br />
                     <i>Subject to seasonal changes</i>
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1.5 }}>
+                    <AccessibleIcon fontSize="small" color="primary" />
+                    Wheelchair accessible · Free parking lot
                 </Typography>
             </Card>
         </Box>

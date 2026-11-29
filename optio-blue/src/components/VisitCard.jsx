@@ -2,7 +2,9 @@
 import { Divider, Link, List, ListItem, ListItemText, Paper, Typography } from '@mui/material';
 
 // MUI Icons
+import AccessibleIcon from '@mui/icons-material/Accessible';
 import CreditCard from '@mui/icons-material/CreditCard';
+import ScheduleIcon from '@mui/icons-material/Schedule';
 
 // Utils
 import { logEvent } from '../utils/Ganalytics';
@@ -54,6 +56,14 @@ const VisitCard = () => (
     <Typography variant="body2" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
       <CreditCard fontSize="small" />
       Minimum $10 for card purchases
+    </Typography>
+    <Typography variant="body2" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1 }}>
+      <AccessibleIcon fontSize="small" />
+      Wheelchair accessible · Free parking lot
+    </Typography>
+    <Typography variant="body2" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1 }}>
+      <ScheduleIcon fontSize="small" />
+      Same-day service is sometimes available depending on workload — call ahead to check
     </Typography>
   </Paper>
 );
