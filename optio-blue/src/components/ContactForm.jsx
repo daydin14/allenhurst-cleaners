@@ -43,6 +43,7 @@ const ContactForm = () => {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       nextErrors.email = 'That email address does not look right — please check it.';
     }
+    if (!form.phone.trim()) nextErrors.phone = 'Please enter your phone number.';
     if (!form.message.trim()) nextErrors.message = 'Please write a message.';
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -153,12 +154,15 @@ const ContactForm = () => {
         />
         <TextField
           fullWidth
-          label="Phone (optional)"
+          label="Phone"
           name="phone"
           type="tel"
           margin="normal"
+          required
           value={form.phone}
           onChange={setField('phone')}
+          error={Boolean(errors.phone)}
+          helperText={errors.phone}
           disabled={status === 'sending'}
         />
         <TextField

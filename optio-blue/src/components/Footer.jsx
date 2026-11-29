@@ -36,6 +36,14 @@ const Footer = () => {
                 backgroundColor: theme.palette.mode === 'light' ? theme.palette.background.default : theme.palette.background.paper,
             }}
         >
+            {/* Small shield above the footer line, bookending the page with
+                the header logo — plain shield, same as the header. */}
+            <Box
+                component="img"
+                src="/favicon.svg"
+                alt="Allenhurst Cleaners logo"
+                sx={{ height: 32, mb: 1 }}
+            />
             <Tooltip title={title}>
                 <Typography variant="body2" color="textSecondary">
                     {companyName} — Est. 1981 &copy; {year} {rights}

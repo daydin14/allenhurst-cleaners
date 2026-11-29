@@ -16,7 +16,7 @@ import { logEvent } from '../utils/Ganalytics';
 // page).
 const pages = [
     { id: 'home', label: 'Home', to: '/#home' },
-    { id: 'about', label: 'About', to: '/about' },
+    { id: 'about', label: 'About Us', to: '/about' },
 ];
 
 const SidePanel = () => {
