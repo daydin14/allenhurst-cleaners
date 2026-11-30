@@ -1,6 +1,10 @@
 [build]
   command = "npm run build"
-  publish = "build"
+  publish = "dist"
+
+[build.environment]
+  # Node 20 is required by the Netlify Prerender extension.
+  NODE_VERSION = "20"
 
 [[redirects]]
   from = "/*"
