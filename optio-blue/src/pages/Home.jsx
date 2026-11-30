@@ -7,7 +7,8 @@ import { Box, Container, Typography } from '@mui/material';
 import { Grid2 } from '@mui/material';
 
 // Components
-import ContactForm from '../components/ContactForm';
+// Contact form is commented out below for now; re-enable this import with it.
+// import ContactForm from '../components/ContactForm';
 import FreeGmap from '../components/GoogleMaps/FreeGmap';
 import Hero from '../components/Hero';
 import ServicesGrid from '../components/ServicesGrid';

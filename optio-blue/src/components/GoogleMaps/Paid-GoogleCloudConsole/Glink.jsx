@@ -1,6 +1,3 @@
-// Dependencies
-import React from 'react'
-
 // MUI Components
 import { Link } from '@mui/material';
 

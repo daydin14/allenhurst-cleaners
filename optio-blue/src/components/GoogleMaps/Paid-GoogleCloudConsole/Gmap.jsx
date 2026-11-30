@@ -33,7 +33,7 @@ const libraries = ['places', 'maps', 'marker'];
 // Map ID
 const mapId = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID;
 
-const Gmap = ({ id, onLoad, display }) => {
+const Gmap = ({ id: _id, onLoad, display }) => {
     // Map reference and state
     const mapRef = useRef(null);
     const [mapLoaded, setMapLoaded] = useState(false);
@@ -149,7 +149,7 @@ const Gmap = ({ id, onLoad, display }) => {
     }, [place, isLoaded, mapLoaded, display]);
 
     // CleanUp & Unmount the map
-    const onUnmount = useCallback((map) => {
+    const onUnmount = useCallback((_map) => {
         mapRef.current = null;
         setMapLoaded(false);
     }, []);
