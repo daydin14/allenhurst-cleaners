@@ -1,33 +1,23 @@
 # Optio Blue
 
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white)
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white)
-
-![Visual Studio Code](https://img.shields.io/badge/Visual%20Studio%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
-
-![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
 ![MUI](https://img.shields.io/badge/MUI-%230081CB.svg?style=for-the-badge&logo=mui&logoColor=white)
 
-![Google](https://img.shields.io/badge/google-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![Google Analytics](https://img.shields.io/badge/Google%20Analytics-E37400?style=for-the-badge&logo=google%20analytics&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white)
 ![Google Maps Badge](https://img.shields.io/badge/Google%20Maps-4285F4?logo=googlemaps&logoColor=fff&style=for-the-badge)
 ![Google Street View Badge](https://img.shields.io/badge/Google%20Street%20View-FEC111?logo=googlestreetview&logoColor=000&style=for-the-badge)
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/3dfcf8e7-8c0b-456c-aca6-1ecfb599de2b/deploy-status)](https://app.netlify.com/sites/allenhurstcleaners/deploys)
 
-- Duel Deployment Links:
-  - GH-Pages: https://daydin14.github.io/allenhurst-cleaners/
-  - Netlify: https://allenhurstcleaners.netlify.app/
-
-```
-   GH-Pages deployment link is my DEVELOPMENT link for experimental features.
-   Netlify deployment link is my PRODUCTION version.
-```
+| Platform     |                                             URL | Environment |
+| :----------- | ----------------------------------------------: | :---------: |
+| GitHub Pages | https://daydin14.github.io/allenhurst-cleaners/ | Development |
+| Netlify      |         https://allenhurstcleaners.netlify.app/ | Production  |
 
 ## Table of Contents
 
@@ -100,7 +90,7 @@ To get started with the project, follow these steps:
 - **Google Analytics Integration**: Tracks and analyzes user interactions for beahvior insights and application performance.
 - **Material UI (MUI)**: A popular React UI framework for building responsive and visually appealing user interfaces.
 
-## Google Integrations
+## Google Cloud Console Integrations
 
 ### Google Maps API Platform Integration
 
@@ -109,10 +99,9 @@ The application integrates with the Google Maps API Platform to provide detailed
 For more information on the Google Maps API, visit the [Google Maps API documentation](https://developers.google.com/maps/documentation).
 
 - Google Maps APIs _(Google Libraries)_ used within the application
-  - _places_
-  - _maps_
-  - _marker_
-  - _embeded maps_
+  - _Maps Embed_
+  - _Maps JavaScript_
+  - _Places_
 
 Using `@react-google-maps/api` npm package `[Version 2.19.3]`
 
@@ -130,11 +119,11 @@ For more information on the Google Analytics NPM Package/Library, visit [NPM Doc
 
 ## Screenshots
 
-<img src="./Assets/Images/Home_Page_Light.png" alt="Home Page -Light" width="400"/>
-<img src="./Assets/Images/Home_Page_Dark.png" alt="Home Page -Dark" width="400"/>
-<img src="./Assets/Images/Home_Page_Map_Marker.png" alt="Home Page Map and Map Marker" width="400"/>
-<img src="./Assets/Images/Revies_&_SidePanel.png" alt="Reviews Page and SidePanel" width="400"/>
-<img src="./Assets/Images/Contact_&_SidePanel.png" alt="Contact Page and SidePanel" width="400"/>
+<div align="center">
+   <img src="./Assets/Images/v2.0/HomePage.png" alt="Home Page" width="400"/>
+   <tb />
+   <img src="./Assets/Images/v2.0/ContactUs.png" alt="Home Page Contact Us" width="400"/>
+</div>
 
 ## Environment Variables
 
@@ -143,14 +132,15 @@ Note there is configuration setup that needs to be done on Google Maps Platform 
 See `optio-blue/.env.example`. Copy it to `optio-blue/.env` and fill in real values (never commit a filled-in `.env`).
 
 ```
+   // Google
    VITE_GOOGLE_TAG_ID
    VITE_GOOGLE_MAPS_API_KEY
+
+   // EmailJS  --Disabled at the moment but Contact Form does work.
    VITE_EMAILJS_SERVICE_ID
    VITE_EMAILJS_TEMPLATE_ID
    VITE_EMAILJS_PUBLIC_KEY
 ```
-
-The EmailJS template's "To Email" must be `allenhurstcleaners@gmail.com`. The Google Maps Place/Map IDs (`VITE_GOOGLE_MAPS_PLACE_ID`, `VITE_GOOGLE_MAPS_MAP_ID`) are only used by the dev-only, paid Google Maps Reviews page.
 
 ## Deployment on GitHub Pages
 
