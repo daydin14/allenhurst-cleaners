@@ -3,7 +3,7 @@ import ReactGA from 'react-ga4';
 
 // Local development hosts. GA4 must not initialize or send hits here,
 // so `npm run dev` / `npm run preview` traffic stays out of the
-// production property (G-FH4KH1R6KW).
+// production property.
 // hostname for IPv6 loopback is usually '::1'; some environments
 // report the bracketed form '[::1]'.
 const LOCAL_DEV_HOSTS = new Set([
